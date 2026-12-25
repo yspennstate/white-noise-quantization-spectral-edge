@@ -1,0 +1,1939 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{longtable,array,booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={The spectral edge of white noise quantized on a compact Kaehler manifold}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\crefname{equation}{}{}
+\creflabelformat{equation}{(#2#1#3)}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\dk}{d_k}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ree}{Re}
+
+\title[]{The spectral edge of white noise quantized on a compact K\"ahler manifold}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{32L10, 53D50, 60B20, 60G70, 47B35}
+\keywords{Berezin--Toeplitz quantization, random matrices, white noise, Bergman kernel, Gumbel law, coherent states}
+\date{December 2026}
+
+\pdflinkmargin=-0.3pt
+\pagestyle{plain}
+\begin{document}
+
+\begin{abstract}
+We prove that the largest eigenvalue of white noise quantized on a compact K\"ahler manifold, suitably centred and
+scaled, converges to a Gumbel law. The quantization is that of Berezin and Toeplitz on holomorphic sections of the
+$k$-th power of a positive line bundle, and $k$ tends to infinity. The centring involves $(n-\tfrac12)\log\log K$,
+where $n$ is the complex dimension and $K$ the dimension of the space of sections, and an explicit infinite product
+over the eigenvalues of a regression operator in the Bargmann--Fock model. We also prove that the eigenvalues at the
+edge form a Poisson process, that the points at which their eigenvectors concentrate are asymptotically independent
+and uniformly distributed, and that each such eigenvector lies at distance of order $(\log K)^{-1/2}$ from a
+coherent state, with an explicit limit law.
+\end{abstract}
+
+\maketitle
+
+
+\section{Introduction}\label{sec:intro}
+
+We prove that the largest eigenvalue of a Gaussian white noise potential quantized on a compact K\"ahler manifold, suitably centred and scaled, converges to the Gumbel law, and that the eigenvalues near the edge and their eigenvectors come from separate high peaks of the Berezin symbol. The model and the statements are as follows.
+
+\subsection{Setting}\label{sec:setting}
+We begin with the conventions and the objects used throughout.
+
+\phantomsection\label{n:setting}Throughout, $\log$ is the natural logarithm, and $O(\,)$, $o(\,)$ and $\sim$ refer to the limit $k\to\infty$, or $u\to\infty$, uniformly in the point. Let $X$ be a compact complex manifold of complex dimension $n$ and $(L,h_L)$ a holomorphic Hermitian line bundle
+over $X$ whose curvature form is positive. Let $\omega$ be $i$ times the curvature, a K\"ahler form, let
+$dV=\omega^n/n!$ and write $\Vol(A)=\int_AdV$. For $k\ge1$ let $H_k=H^0(X,L^k)$ with the inner product
+$\ip{s}{t}=\int_X (s,t)_{h_L^k}\,dV$, linear in $t$ and antilinear in $s$, and let $K=\dim H_k$, so that
+\begin{equation}\label{eq:dimension}
+K=\Bigl(\frac{k}{2\pi}\Bigr)^{n}\Vol(X)\,\bigl(1+O(1/k)\bigr).
+\end{equation}
+\phantomsection\label{n:kernel}Let $\Pi_k$ be the Bergman kernel of $H_k$ and $\rho_k(x)=\abs{\Pi_k(x,x)}$. For $k$ large $\rho_k>0$, and the
+\emph{coherent state} $c_x\in H_k$ is the unit vector with
+\begin{equation}\label{eq:coherent}
+\ip{c_x}{s}=s(x)/\sqrt{\rho_k(x)}\qquad(s\in H_k),
+\end{equation}
+where $s(x)$ is read in a unit frame of $L^k$ at $x$; the projector $\proj{c_x}$ does not depend on the frame.
+\phantomsection\label{n:nu}The measure $d\nu=\rho_k\,dV$ has total mass $K$ and $\int_X\proj{c_x}\,d\nu(x)=I$. For $v\in H_k$ put
+\begin{equation}\label{eq:husimi}
+f_v(x)=\ip{c_x}{v},\qquad F_v(x)=\abs{f_v(x)}^2=\frac{\abs{v(x)}_{h_L^k}^2}{\rho_k(x)},\qquad F_x=F_{c_x}.
+\end{equation}
+Then $0\le F_v\le\norm{v}^2$ and $\int_XF_v\,d\nu=\norm{v}^2$.
+\Cref{fig:peaks} shows how a coherent state concentrates as $k$ grows.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth,height=5.6cm,legend cell align=left,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize},label style={font=\small},xlabel={$\dist_\omega(x,y)$},ylabel={$F_x(y)$},xmin=0,xmax=1.2,ymin=0,ymax=1.05]
+\addplot[blue!70!black,thick,solid,domain=0:1.2,samples=200]{cos(deg(x/sqrt(2)))^(20)};\addlegendentry{$k=10$}
+\addplot[blue!70!black,dashed,domain=0:1.2,samples=200,forget plot]{exp(-10*x^2/2)};
+\addplot[red!70!black,thick,solid,domain=0:1.2,samples=200]{cos(deg(x/sqrt(2)))^(80)};\addlegendentry{$k=40$}
+\addplot[red!70!black,dashed,domain=0:1.2,samples=200,forget plot]{exp(-40*x^2/2)};
+\addplot[green!45!black,thick,solid,domain=0:1.2,samples=200]{cos(deg(x/sqrt(2)))^(320)};\addlegendentry{$k=160$}
+\addplot[green!45!black,dashed,domain=0:1.2,samples=200,forget plot]{exp(-160*x^2/2)};
+\end{axis}
+\end{tikzpicture}
+\caption{Coherent states on $\mathbb{CP}^1$ with $\int_X\omega=2\pi$. Solid: the Husimi function $F_x(y)=\abs{\ip{c_y}{c_x}}^2=\cos^{2k}\bigl(\dist_\omega(x,y)/\sqrt2\bigr)$. Dashed: the Gaussian $e^{-k\dist_\omega(x,y)^2/2}$. A coherent state occupies a ball of radius of order $k^{-1/2}$.}
+\label{fig:peaks}
+\end{figure}
+
+\phantomsection\label{n:noise}Let $W$ be real white noise on $(X,dV)$, that is a centred Gaussian random measure with
+$\E\,W(A)W(B)=\Vol(A\cap B)$, and let $g_k$ be a positive continuous function on $X$. Define
+\begin{equation}\label{eq:defM}
+M=M^{g_k}=\int_X\proj{c_x}\,\rho_k(x)^{1/2}g_k(x)\,W(dx),
+\end{equation}
+and $M_A$ for the same integral over a measurable set $A\subset X$. These are random Hermitian operators on $H_k$,
+and $\ip{v}{Mv}$ is a centred Gaussian variable of variance $\int F_v^2g_k^2\,d\nu$. For $g_k=1$ one has
+$\E M^2=I$. The Toeplitz operator with symbol $f$ is $T_k(f)=\int\proj{c_x}f(x)\rho_k(x)\,dV(x)$, and the
+Toeplitz operator with white-noise symbol is
+\begin{equation}\label{eq:toeplitz}
+T_k(W)=\int_X\proj{c_x}\,\rho_k(x)\,W(dx)=\Bigl(\frac{k}{2\pi}\Bigr)^{n/2}M^{g_k},\qquad
+g_k=\Bigl(\rho_k\,\Bigl(\frac{2\pi}{k}\Bigr)^{n}\Bigr)^{1/2}=1+O(1/k).
+\end{equation}
+
+\subsection{The largest eigenvalue}\label{sec:main-gumbel}
+Put
+\begin{equation}\label{eq:constants}
+a_n=2^{n-1},\qquad\sigma^2=2^{-n}=\frac{1}{2a_n},\qquad N_d=\binom{n+d-1}{d},\qquad
+\kappa_n=\prod_{d\ge2}\Bigl(\frac{1-2^{-d}}{1-2^{1-d}}\Bigr)^{N_d},
+\end{equation}
+and
+\begin{equation}\label{eq:pn}
+p_n(u)=\kappa_n\,2^{n^2-(3n+1)/2}\,\pi^{-1/2}\,u^{2n-1}e^{-a_nu^2}.
+\end{equation}
+The product converges because each base is $1+O(2^{-d})$. The number $N_d$ is the number of monomials of degree
+$d$ in $n$ variables. One has $\kappa_1=2$ and $\kappa_2=4/\prod_{d\ge1}(1-2^{-d})=13.85\ldots$, and
+$p_1(u)=ue^{-u^2}/\sqrt\pi$.
+\Cref{fig:pn} shows $p_n$ in the first three dimensions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth,height=5.6cm,legend cell align=left,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize},label style={font=\small},ymode=log,xlabel={$u$},ylabel={$p_n(u)$},xmin=1,xmax=4,ymin=1e-14,ymax=1e3,legend pos=south west]
+\addplot[blue!70!black,thick,domain=1:4,samples=150]{0.564190*x^1*exp(-1*x^2)};\addlegendentry{$n=1$}
+\addplot[red!70!black,thick,domain=1:4,samples=150]{11.051488*x^3*exp(-2*x^2)};\addlegendentry{$n=2$}
+\addplot[green!45!black,thick,domain=1:4,samples=150]{8686.995624*x^5*exp(-4*x^2)};\addlegendentry{$n=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{The function $p_n(u)$ of \cref{eq:pn} for $n=1,2,3$. The expected number of eigenvalues above the level $u$ is close to $Kp_n(u)$ near the edge, so the exponent $a_n=2^{n-1}$ makes the edge sharper in higher dimension.}
+\label{fig:pn}
+\end{figure}
+
+For real $\tau$ define
+\begin{equation}\label{eq:uK}
+u_K(\tau)=\sqrt{\frac{\log K}{a_n}}+
+\frac{(n-\frac12)\log\log K+\log\bigl(\kappa_n/(2\sqrt\pi)\bigr)+\tau}{2\sqrt{a_n\log K}} .
+\end{equation}
+\Cref{fig:correction} shows how slowly \cref{eq:uK} approaches its leading term.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth,height=5.6cm,legend cell align=left,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize},label style={font=\small},xlabel={$\log_{10}K$},ylabel={$u_K(0)\big/\sqrt{\log K/a_n}$},xmin=1.5,xmax=12]
+\addplot[blue!70!black,thick,domain=1.5:12,samples=150]{1+(0.5*ln(x*ln(10))+(-0.572365))/(2*x*ln(10))};\addlegendentry{$n=1$}
+\addplot[red!70!black,thick,domain=1.5:12,samples=150]{1+(1.5*ln(x*ln(10))+(1.362844))/(2*x*ln(10))};\addlegendentry{$n=2$}
+\addplot[green!45!black,thick,domain=1.5:12,samples=150]{1+(2.5*ln(x*ln(10))+(5.603847))/(2*x*ln(10))};\addlegendentry{$n=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{The size of the second term of \cref{eq:uK} relative to the first, at $\tau=0$. The correction is still several per cent at $K=10^{12}$ for $n=3$, so a comparison of the first order alone with a finite matrix is misleading.}
+\label{fig:correction}
+\end{figure}
+
+\begin{theorem}\label{thm:gumbel}
+\phantomsection\label{n:in-gumbel}Let $M$ be given by \cref{eq:defM} with $g_k=1$, or let $M=(2\pi/k)^{n/2}T_k(W)$. Then for every real $\tau$,
+\[
+\P\bigl(\lmax(M)\le u_K(\tau)\bigr)\to\exp(-e^{-\tau})\qquad(k\to\infty).
+\]
+In particular $\lmax(M)/\sqrt{\log K}\to2^{(1-n)/2}$ in probability.
+\end{theorem}
+
+\phantomsection\label{n:std}For example, on $X=\mathbb{CP}^1$ with $L=\mathcal O(1)$ and the Fubini--Study metric one has $\int_X\omega=2\pi$,
+$K=k+1$ and $\kappa_1=2$, and the theorem says that
+\[
+\lmax(M)=\sqrt{\log K}+\frac{\frac12\log\log K-\frac12\log\pi+\mathsf G_K}{2\sqrt{\log K}},
+\]
+where $\mathsf G_K$ converges in distribution to a standard Gumbel variable. To leading order this is the maximum of
+$K$ independent centred Gaussian variables of variance $\frac12$.
+The limit law is drawn in \cref{fig:gumbel}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth,height=5.6cm,legend cell align=left,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize},label style={font=\small},xlabel={$\tau$},xmin=-2.5,xmax=6,ymin=0,ymax=1.05,legend pos=north west]
+\addplot[blue!70!black,thick,domain=-2.5:6,samples=200]{exp(-exp(-x))};\addlegendentry{$\exp(-e^{-\tau})$}
+\addplot[red!70!black,thick,dashed,domain=-2.5:6,samples=200]{exp(-x-exp(-x))};\addlegendentry{its density}
+\end{axis}
+\end{tikzpicture}
+\caption{The limit in \cref{thm:gumbel}: the distribution function of the standard Gumbel law and its density. The right tail $e^{-\tau}$ is the expected number of eigenvalues above $u_K(\tau)$.}
+\label{fig:gumbel}
+\end{figure}
+
+The second theorem allows a variable noise density. Let $g>0$ be H\"older continuous on $X$, suppose that
+\begin{equation}\label{eq:gk}
+g_k=g\,\bigl(1+o(1/\log k)\bigr)\quad\text{uniformly on }X,
+\end{equation}
+and put
+\begin{equation}\label{eq:Lambda}
+\Lambda_k(u)=\int_Xp_n\bigl(u/g(x)\bigr)\,d\nu(x).
+\end{equation}
+
+\begin{theorem}\label{thm:density}
+Under \cref{eq:gk}, for every sufficiently large fixed $u_0$, depending on $g$,
+\[
+\sup_{u\ge u_0}\Bigl|\P\bigl(\lmax(M^{g_k})\le u\bigr)-\exp\bigl(-\Lambda_k(u)\bigr)\Bigr|\to0 .
+\]
+\end{theorem}
+
+The geometry of $X$ enters \cref{thm:gumbel} only through $K$. The limit depends on $n$ through the Bargmann--Fock
+model of $\C^n$: $\sigma^2$ is the variance of the Berezin symbol, the numbers $2^{-\abs m}$, $m\in\N^n$, are the
+eigenvalues of the regression operator of the model, and $\kappa_n$ is built from them.
+
+\begin{remark}\label{rem:maximum}
+Suppose that $g$ attains its maximum $g^*$ at finitely many points, each nondegenerate. Laplace's method in
+\cref{eq:Lambda} gives
+\[
+\Lambda_k(u)\sim\sum_{p}\frac{K}{\Vol(X)}\Bigl(\frac{\pi g^{*2}}{a_nu^2}\Bigr)^{n}(\det Q_p)^{-1/2}\,p_n(u/g^*),
+\qquad Q_p=-\Hess g(p)/g^*,
+\]
+with the Hessian taken in the metric of $\omega$. The coefficient of $\log\log K$ in the centring then changes
+from $n-\frac12$ to $-\frac12$.
+\end{remark}
+
+\begin{remark}\label{rem:heuristic}
+The following heuristic explains \cref{eq:pn}. The Berezin symbol $h(x)=\ip{c_x}{Mc_x}$ is locally close to a
+stationary Gaussian field on $\C^n$ with covariance $2^{-n}e^{-\abs{x-y}^2/2}$, and the usual count of its local
+maxima above $u$ is $Kp_n(u)/\kappa_n$. The eigenvalue carried by a high peak of $h$ exceeds the height of the peak
+by a second order term $Z/u$, where $Z$ is a quadratic form in the Gaussian fluctuations orthogonal to the peak,
+and the average of $e^{Z/\sigma^2}$ equals $\kappa_n$.
+\end{remark}
+
+\subsection{The edge and its eigenvectors}\label{sec:main-edge}
+The statement is sketched in \cref{fig:edge}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.66\linewidth,height=5.4cm,axis lines=left,xtick=\empty,ytick={2.2},yticklabels={$u_K(-T)$},xlabel={$x\in X$},ylabel={$h(x)$},xmin=0,xmax=10.4,ymin=0,ymax=3.8,clip=false,tick label style={font=\footnotesize}]
+\addplot[blue!70!black,thick,domain=0:10.4,samples=400]{0.55+0.12*sin(deg(5.3*x))+1.00*exp(-4*(x-1.2)^2)+2.20*exp(-4*(x-2.9)^2)+1.35*exp(-4*(x-4.6)^2)+2.60*exp(-4*(x-6.3)^2)+0.80*exp(-4*(x-7.9)^2)+1.90*exp(-4*(x-9.4)^2)};
+\addplot[black,dashed,domain=0:10.4]{2.2};
+\addplot[only marks,mark=*,red!70!black] coordinates {(6.3,3.260)};
+\node[font=\footnotesize,above] at (axis cs:6.3,3.310) {$x_1,\ \lambda_1$};
+\addplot[only marks,mark=*,red!70!black] coordinates {(2.9,2.790)};
+\node[font=\footnotesize,above] at (axis cs:2.9,2.840) {$x_2,\ \lambda_2$};
+\addplot[only marks,mark=*,red!70!black] coordinates {(9.4,2.398)};
+\node[font=\footnotesize,above] at (axis cs:9.4,2.448) {$x_3,\ \lambda_3$};
+\end{axis}
+\end{tikzpicture}
+\caption{A sketch of \cref{thm:edge}; the curve is drawn by hand and is not a sample. The Berezin symbol $h(x)=\ip{c_x}{Mc_x}$ has rare high peaks. Each eigenvalue above $u_K(-T)$ belongs to one of them: its eigenvector is close to the coherent state at the peak, the points $x_j$ become uniform on $X$, and the rescaled heights become a Poisson process.}
+\label{fig:edge}
+\end{figure}
+Distances in $X$ are measured in the scaled distance
+\begin{equation}\label{eq:dk}
+\dk(x,y)=\sqrt{k/2}\,\dist_\omega(x,y).
+\end{equation}
+For a unit vector $v\in H_k$ let
+\begin{equation}\label{eq:delta}
+\delta(v)=\min_{x\in X}\norm{v-\ip{c_x}{v}c_x}=\Bigl(1-\max_{x\in X}F_v(x)\Bigr)^{1/2},
+\end{equation}
+the distance from $v$ to the complex lines spanned by coherent states. When the maximum point of $F_v$ is unique we
+call it $x(v)$. \phantomsection\label{n:gammalaw}Let $G_2,G_3,\dots$ be independent, $G_d$ with the law $\mathrm{Gamma}(N_d,1)$, and let
+\begin{equation}\label{eq:Y}
+Y=\sum_{d\ge2}\beta_dG_d,\qquad\beta_d=\frac{2^{-d}}{(1-2^{-d})(1-2^{1-d})} .
+\end{equation}
+The series converges almost surely because $\sum_dN_d2^{-d}<\infty$. For $n=1$ one has
+$\beta_d=(1-2^{1-d})^{-1}-(1-2^{-d})^{-1}$, so that $\sum_d\beta_d=1$ and $\E Y=1$.
+
+\phantomsection\label{n:eig}In the following theorems $\lambda_1\ge\lambda_2\ge\cdots$ are the eigenvalues of $M$ and $v_1,v_2,\dots$ are
+corresponding unit eigenvectors.
+
+\begin{theorem}\label{thm:edge}
+Let $g_k=1$, define $\tau_j$ by $\lambda_j=u_K(\tau_j)$ and let $x_j=x(v_j)$. For every real $T$, with probability
+tending to one all eigenvalues above $u_K(-T)$ are simple and have a unique point $x_j$, and the point process
+\[
+\sum_{j:\,\tau_j>-T}\delta_{(\tau_j,\;x_j,\;(\log K)\,\delta(v_j)^2)}
+\]
+converges in distribution, on $(-T,\infty]\times X\times[0,\infty)$, to the Poisson process with intensity
+\[
+e^{-\tau}d\tau\otimes\frac{dV}{\Vol(X)}\otimes\mathrm{law}(Y/2).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:edge-density}
+Assume \cref{eq:gk}, let $g^*=\max_Xg$, choose $u_k$ with $\Lambda_k(u_k)=1$, define $s_j$ by
+$\lambda_j=u_k+s_jg^{*2}/(2a_nu_k)$, and let $\pi_k$ be the probability measure $p_n(u_k/g(x))\,d\nu(x)$ on $X$.
+Along every subsequence for which $\pi_k$ converges weakly to a measure $\pi$, the points
+$(s_j,\;x_j,\;(u_k/g^*)^2\delta(v_j)^2)$ converge as in \cref{thm:edge} to the Poisson process with intensity
+$e^{-s}ds\otimes\pi(dx)\otimes\mathrm{law}(\sigma^2Y)$. The measure $\pi$ is carried by the set $\{g=g^*\}$.
+\end{theorem}
+
+For $g_k=1$ one has $u_k^2=(1+o(1))(\log K)/a_n$ and $\sigma^2a_n=\frac12$, in agreement with \cref{thm:edge}.
+
+\begin{theorem}\label{thm:eigenvector}
+Let $g_k=1$ and let $v$ be a unit top eigenvector of $M$. There are a point $X_k=x(v)$ and a real number $\theta$
+such that
+\[
+(\log K)\,\norm{v-e^{i\theta}c_{X_k}}^2\to Y/2\quad\text{in distribution},
+\]
+jointly with the convergence of $X_k$ to a point of $X$ with law $dV/\Vol(X)$ and with the convergence
+\[
+2\sqrt{a_n\log K}\,\bigl(\lmax(M)-u_K(0)\bigr)\to\text{standard Gumbel}.
+\]
+The three limits are independent. Under \cref{eq:gk} the same holds with $u_k$ and $\pi_k$ as in \cref{thm:edge-density}.
+\end{theorem}
+
+\begin{corollary}\label{cor:edge}
+Let $g_k=1$.
+\begin{enumerate}
+\item[(1)] $2\sqrt{a_n\log K}\,(\lambda_1-\lambda_2)$ converges in distribution to an exponential variable of mean one.
+\item[(2)] For every real $T$, with probability tending to one the points $x_i,x_j$ belonging to two distinct
+eigenvalues above $u_K(-T)$ satisfy $\dk(x_i,x_j)\ge(\log K)^2$.
+\item[(3)] The edge processes of $M$ and of $-M$ converge jointly to two independent copies of the same Poisson
+process. In particular $\P(\norm{M}\le u_K(\tau))\to\exp(-2e^{-\tau})$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{What was known}\label{sec:known}
+We first recall the known facts that bear on the question.
+
+\phantomsection\label{n:at-sec-known}For $n=1$ the local model is the lowest Landau level of the plane with a white noise potential. Its density of
+states was computed by Wegner \cite{Wegner}. Br\'ezin, Gross and Itzykson \cite{BrezinGrossItzykson} treated more
+general disorder, and Klein and Perez \cite{KleinPerez} studied the density of states of such models further; Affleck
+\cite{Affleck} compared its tail with a semiclassical computation; the formula is recalled in
+\cite[(24)]{HupferLeschkeWarzel}. In the normalisation
+$\E M^2=I$ the proportion of states above the energy $u$ given by Wegner's density is
+\[
+\frac1\pi\arctan\frac{1}{\operatorname{erfi}u}\;\sim\;\frac{u\,e^{-u^2}}{\sqrt\pi}=p_1(u)\qquad(u\to\infty).
+\]
+So for $n=1$ the intensity in \cref{thm:gumbel} is $K$ times the tail of Wegner's density, and the theorem says that
+the largest eigenvalue on a compact surface behaves like the largest of $K$ independent draws from that tail. A
+density of states at a fixed energy does not give the law of the largest eigenvalue. For that one needs the mean
+number of eigenvalues at levels of order $\sqrt{\log K}$ and the asymptotic independence of distant regions. For
+Gaussian potentials with a continuous covariance the exponential rate of the tail of the density of states in one
+Landau level was obtained by Hupfer, Leschke and Warzel \cite[(19), (20)]{HupferLeschkeWarzel}.
+
+Extreme eigenvalues of random operators with a spatial structure are understood in several other settings. Sen and
+Vir\'ag \cite{SenVirag} proved that the largest eigenvalue of a random symmetric Toeplitz matrix of size $N$,
+divided by $\sqrt{2N\log N}$, converges to the square of the $2\to4$ norm of the sine kernel. There too a sharp
+$L^4$ problem governs the edge. For the Anderson Hamiltonian with white noise potential, Dumaz and Labb\'e
+\cite{DumazLabbe} proved Poisson statistics and localisation at the bottom of the spectrum in dimension one, and
+Hsu and Labb\'e \cite{HsuLabbe} found the first order in dimensions up to three; the Landau Hamiltonian with white
+noise is treated in \cite{Hsu}. Poisson statistics in the localised regime of continuum Schr\"odinger operators are
+due to Combes, Germinet and Klein \cite{CombesGerminetKlein}. Random perturbations of Berezin--Toeplitz operators
+have been studied for their bulk spectrum \cite{Oltman}, and Gaussian random sections built from Toeplitz operators
+with deterministic symbol for their zeros \cite{DrewitzLiuMarinescu}. The supremum of a random holomorphic section
+is of order $\sqrt{\log K}$ \cite{FengZelditch}. For a fixed matrix size $\lmax(M)$ is the maximum of a Gaussian
+field with non-constant variance on a projective space, to which the volume-of-tube method applies
+\cite{KurikiTakemuraTaylor}; this does not give the limit in $k$.
+
+General matrix concentration inequalities give the correct order $\sqrt{\log K}$, not the constant. The comparison
+with free probability of Bandeira, Cipolloni, Schr\"oder and van Handel \cite{BCSvH} has here an error of order
+$(\log K)^{3/4}$, because the direction $I/\sqrt K$ already has variance one. The operator $M$ is also far from its
+free model: $K^{-1}\E\tr M^4$ tends to $2+2^{-n}$, and not to $2$.
+
+Sharp inequalities for coherent states go back to the conjecture of Wehrl proved by Lieb \cite{Lieb}. Nicola and Tilli \cite{NicolaTilli} proved the Faber--Krahn
+inequality for the short-time Fourier transform, and Frank \cite{Frank} characterised the optimisers. Quantitative
+forms are due to Frank, Nicola and Tilli \cite{FNT}, for polynomials to Garc\'ia-Ferrero and Ortega-Cerd\`a
+\cite{GarciaFerreroOrtega}, and for symmetric $SU(N)$ coherent states to Nicola, Riccardi and Tilli
+\cite{NicolaRiccardiTilli}. On a general K\"ahler manifold the sharp constant in the
+$L^4$ inequality, to leading order, is contained in the work of Finski \cite{Finski}.
+
+\subsection{The idea of the proof}\label{sec:idea}
+Lieb's inequality says that the variance $\int F_v^2\,d\nu$ of $\ip{v}{Mv}$ is largest, about $2^{-n}$, when $v$ is
+a coherent state. At a level of order $\sqrt{\log K}$ a top eigenvector is therefore close to some $c_x$. To first
+order the eigenvalue is the value $h(x)=\ip{c_x}{Mc_x}$ of the Berezin symbol; the law of the maximum of $h$ is
+classical, but it is not the law of $\lmax$. Let $e_m$, $m\in\N^n$, be the states at $x$ which correspond to the
+monomials $w^m$, and put $b_m=\ip{e_m}{Mc_x}$. Choosing $x$ so that $v$ has no component of degree one, a Schur
+complement gives
+\begin{equation}\label{eq:idea}
+\lmax(M)=h(x)+\frac1{h(x)}\sum_{\abs m\ge2}\frac{\abs{b_m}^2}{1-2^{-\abs m}}+\text{smaller terms}.
+\end{equation}
+The numbers $b_m$ are asymptotically independent complex Gaussians of variance $2^{-n-\abs m}$, independent of
+$h(x)$. So $\lmax$ exceeds $u$ when $h(x)$ exceeds $u-Z/u$, where $Z$ is the sum in \cref{eq:idea}, and for a
+Gaussian $h(x)$ of variance $\sigma^2$ this multiplies the probability by $e^{Z/\sigma^2}$. The average of this
+factor is $\kappa_n$. A second consequence of \cref{eq:idea} is that the part of $v$ orthogonal to $c_x$ is
+approximately $\sum_{\abs m\ge2}(1-2^{-\abs m})^{-1}b_me_m/u$, which leads to the law of $Y$ in \cref{thm:edge}.
+
+The argument is organised as in \cref{fig:plan}. The manifold is cut into cells of scaled size $(\log K)^3$, whose
+matrices are independent. In one cell an upper and a matching lower bound for the probability of an eigenvalue above
+$u$ are proved by counting the points $x$ at which the tangential part of the eigenvector is small.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt}]
+\node (kernel) at (0,0) {Bergman kernel\\ \cref{sec:bergman}};
+\node (lieb) at (5,0) {$L^4$ bounds with defect\\ \cref{sec:products,sec:defect}};
+\node (frame) at (10,0) {local frame, data\\ \cref{sec:frame,sec:local}};
+\node (cell) at (5,-2) {one cell: upper and lower bound\\ \cref{sec:upper,sec:lower}};
+\node (loc) at (0,-2) {localisation\\ \cref{sec:localisation}};
+\node (max) at (0,-4) {Gumbel law\\ \cref{thm:gumbel,thm:density}};
+\node (mark) at (10,-2) {law of $\delta(v)$,\\ quasimodes\\ \cref{sec:edge-proofs}};
+\node (edge) at (7,-4) {Poisson edge, eigenvectors\\ \cref{thm:edge,thm:eigenvector}};
+\draw[->] (kernel) -- (lieb);
+\draw[->] (lieb) -- (cell);
+\draw[->] (frame) -- (cell);
+\draw[->] (kernel) -- (loc);
+\draw[->] (cell) -- (max);
+\draw[->] (loc) -- (max);
+\draw[->] (cell) -- (mark);
+\draw[->] (cell) -- (edge);
+\draw[->] (mark) -- (edge);
+\end{tikzpicture}
+\caption{The structure of the proof: which statements each step uses.}
+\label{fig:plan}
+\end{figure}
+
+
+\section{Facts about the Bergman kernel}\label{sec:bergman}
+
+\phantomsection\label{n:at-sec-bergman}All constants in this section and the following ones are uniform in $x\in X$ and in $k$ large. The letters $C$ and
+$c$ denote positive constants whose value may change from one line to the next.
+
+\subsection{Coordinates}\label{sec:coordinates}
+All local estimates are made in normal coordinates.
+
+\phantomsection\label{n:coords}Around a point $x\in X$ take holomorphic coordinates $z$ centred at $x$ and a holomorphic frame $e$ of $L$ with
+$\abs{e}^2=e^{-\phi}$ and $\phi(z)=\abs z^2+O(\abs z^3)$, and set $w=\sqrt k\,z$. Then $\dk(x,y)=\abs{w(y)}(1+o(1))$
+in the range $\abs w\le C(\log k)^2$, and in the same range the measure $d\nu=\rho_k\,dV$ is
+$(1+o(1))\,dA(w)/\pi^n$, where $dA$ is Lebesgue measure on $\C^n$. Write
+\begin{equation}\label{eq:P}
+P(w,w')=\exp\bigl(w\cdot\overline{w'}-\tfrac12\abs w^2-\tfrac12\abs{w'}^2\bigr)
+\end{equation}
+for the kernel of the Bargmann projector with respect to $dA/\pi^n$. A section $s\in H_k$ is written
+$s=\hat s\,e^{\otimes k}$ near $x$, and then $F_s=\abs{\hat s}^2e^{-\Phi}$ with
+\begin{equation}\label{eq:Phi}
+\Phi=k\phi+\log\rho_k .
+\end{equation}
+Since $\rho_k=\sum_a\abs{s_a}^2_{h_L^k}$ for an orthonormal basis $(s_a)$ of $H_k$, one has
+$\Phi=\log\sum_a\abs{\hat s_a}^2$, and $\partial\bar\partial\Phi$ is the pull back of the Fubini--Study metric under
+the map $y\mapsto[c_y]$.
+
+\begin{lemma}\label{lem:kernel}
+The following hold.
+\begin{enumerate}
+\item[(K1)] $\rho_k=(k/2\pi)^n(1+O(1/k))$, together with derivatives. There is $\delta_0>0$ such that for
+$\dist_\omega(x,y)<\delta_0$ and every $N$, in unit frames,
+\[
+\Pi_k(x,y)=\Bigl(\frac{k}{2\pi}\Bigr)^ne^{k\psi(x,y)}\Bigl(1+\frac{b_1(x,y)}{k}+\dots+\frac{b_N(x,y)}{k^N}\Bigr)
++O(k^{n-N-1}),
+\]
+where $\psi$ and the $b_j$ do not depend on $k$ and $\abs{e^{\psi}}\le e^{-c\dist_\omega(x,y)^2}$.
+\item[(K2)] For $\abs w,\abs{w'}\le3(\log k)^2$ the kernel in unit frames satisfies
+\[
+(2\pi/k)^n\,\Pi_k(w,w')=P(w,w')+O\bigl(k^{-1/2}(\log k)^C\bigr),
+\]
+together with two derivatives.
+\item[(K3)] $\abs{\Pi_k(x,y)}\le Ck^ne^{-c\,\dk(x,y)}$ for all $x,y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(K1) is the expansion of Catlin and Zelditch \cite{Catlin,Zelditch}, in the form given by Berman, Berndtsson and
+Sj\"ostrand \cite[Proposition~2.7 and Theorem~3.1]{BBS}. Their K\"ahler form is half of $\omega$, so that their
+volume form is $2^{-n}dV$, and the leading amplitude is constant because $dV=\omega^n/n!$.
+
+(K2) follows from the expansion of Dai, Liu and Ma \cite[Theorem~3.18$'$]{DLM}, whose K\"ahler form is
+$\omega/2\pi$. They use normal coordinates and the frame obtained by radial parallel transport. These differ
+from $z$ by $O(\abs z^2)$ in position and from $e^{\otimes k}/\abs{e^{\otimes k}}$ by a phase $O(k\abs z^3)$. In the
+variables $w$ both errors are $O(k^{-1/2}(\log k)^C)$, which is within the error term.
+
+(K3) is the estimate of Ma and Marinescu \cite[Theorem~0.1]{MaMarinescu}.
+\end{proof}
+
+\begin{lemma}\label{lem:consequences}
+Let $R=(\log k)^2$. For $\dk(x,y)\le R$,
+\[
+F_x(y)=e^{-\abs{w(y)}^2}+O\bigl(k^{-1/2}(\log k)^C\bigr),
+\]
+and for $\dk(x,y)>R$ one has $F_x(y)=O(k^{-A})$ for every $A$. Consequently
+$\int F_x^{1/2}\dk(x,\cdot)^a\,d\nu\le C_a$ for every $a\ge0$, and for $1\le r\le R$
+\begin{equation}\label{eq:tail}
+\int_{\dk(x,y)\ge r}F_x(y)\,d\nu(y)\le Cr^{2n}e^{-r^2}+O(k^{-1/3}) .
+\end{equation}
+Moreover, for all $x,y$ there is a real $\theta$ with
+\begin{equation}\label{eq:lipschitz}
+\norm{c_x-e^{i\theta}c_y}\le 2\,\dk(x,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $F_x(y)=\abs{\Pi_k(x,y)}^2/(\rho_k(x)\rho_k(y))$, the first two statements follow from (K1), (K2) and (K3),
+and the integral bounds follow from them because $K=O(k^n)$ and $X$ has finite diameter.
+For \cref{eq:lipschitz} there is nothing to prove when $\dk(x,y)\ge1$, the left side being at most $2$ for every
+$\theta$. Let $\dk(x,y)<1$. By (K1) and \cref{eq:Phi} the matrix $\partial_w\bar\partial_w\Phi$ is
+$I+O(k^{-1/2})$ for $\abs w\le2$. Choose $\theta$ so that $\ip{c_x}{e^{i\theta}c_y}\ge0$. Then
+$\norm{c_x-e^{i\theta}c_y}$ is at most the Fubini--Study distance of $[c_x]$ and $[c_y]$, hence at most the length
+of the image of the segment from $0$ to $w(y)$, which is $\abs{w(y)}(1+o(1))$.
+\end{proof}
+
+\section{Products of sections}\label{sec:products}
+
+The first lemma is the form of Lieb's inequality \cite{Lieb} on $X$ for the exponent four. It is the case
+$k=l$ of the multiplication estimate of Finski \cite[Theorem~3.2, (3.8) and (3.9)]{Finski}, whose volume form is
+$(2\pi)^{-n}dV$ and in which the first of the two estimates so obtained is sharp \cite[Remark~3.3(c)]{Finski}. A short proof is included for the
+reader.
+
+\begin{lemma}\label{lem:products}
+\phantomsection\label{n:in-products}For all $s,t\in H_k$,
+\[
+\int_X\abs{st}^2\,dV\le 2^{-n}\Bigl(\frac{k}{2\pi}\Bigr)^n\Bigl(1+\frac Ck\Bigr)\norm s^2\norm t^2,
+\qquad
+\int_XF_sF_t\,d\nu\le 2^{-n}\Bigl(1+\frac Ck\Bigr)\norm s^2\norm t^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf R\colon H_k\otimes H_k\to H_{2k}$ be the restriction to the diagonal, $s\otimes t\mapsto st$. Then
+$\mathsf R\mathsf R^*$ is the operator on $H_{2k}$ with integral kernel $\Pi_k(x,y)^2$. Put
+$B_k=2^{-n}(k/2\pi)^n$. By (K1) with $N\ge n$, near the diagonal
+\[
+\Pi_k(x,y)^2=B_k\,\Pi_{2k}(x,y)+\Bigl(\frac{k}{2\pi}\Bigr)^{2n}e^{2k\psi(x,y)}\,O(1/k)+O(k^{n-1}),
+\]
+because the exponential factors on the two sides are both $e^{2k\psi}$ and the amplitudes differ by $O(1/k)$. Away
+from the diagonal both kernels are $O(k^{-\infty})$. Now $\Pi_{2k}$ is the identity on $H_{2k}$, and the Schur test
+applied to the two error terms, each of which has integral in $y$ at most $CB_k/k$, gives
+$\norm{\mathsf R\mathsf R^*}\le B_k(1+C/k)$. This is the first inequality. The second follows on dividing by
+$\rho_k$.
+\end{proof}
+
+\begin{lemma}\label{lem:pseudo}
+Let $s,t\in H_k$, one of which vanishes at $x$. Then
+\[
+\Bigl\lvert\int_Xf_{c_x}^2\,\overline{f_sf_t}\,d\nu\Bigr\rvert\le Ck^{-1/2}\norm s\norm t .
+\]
+\end{lemma}
+
+\begin{proof}
+The integral equals $\int c_x^2\,\overline{st}\,\rho_k^{-1}\,dV$. By (K1), \cref{lem:products} and the
+Cauchy--Schwarz inequality it equals $(2\pi/k)^n\ip{st}{c_x^2}_{H_{2k}}$ up to an error $O(k^{-1}\norm s\norm t)$.
+Let $c_x^{(2k)}$ be the coherent state of $H_{2k}$ at $x$ and write $c_x^2=\lambda c_x^{(2k)}+r$ with $r$
+orthogonal to $c_x^{(2k)}$. Here $\abs\lambda=\rho_k(x)/\sqrt{\rho_{2k}(x)}$, so that
+$\abs\lambda^2=B_k(1+O(1/k))$, while $\norm{c_x^2}^2\le B_k(1+C/k)$ by \cref{lem:products}. Hence
+$\norm r^2\le CB_k/k$. Since $(st)(x)=0$, one has $\ip{c_x^{(2k)}}{st}=0$, and therefore
+$\abs{\ip{c_x^2}{st}}\le\norm r\,\norm{st}\le CB_kk^{-1/2}\norm s\norm t$.
+\end{proof}
+
+\section{The local frame at a point}\label{sec:frame}
+
+\phantomsection\label{n:degree}Put $D=\lceil(\log\log k)^2\rceil$. For a multi-index $m\in\N^n$ write $\abs m=m_1+\dots+m_n$. The
+\phantomsection\label{n:derivative}\emph{derivative states} $\mathsf d_1,\dots,\mathsf d_n$ at $x$ are defined, in the coordinates of \cref{sec:coordinates}, by
+\[
+\ip{\mathsf d_i}{s}=(\partial_i\hat s-\hat s\,\partial_i\Phi)(x)\,e^{-\Phi(x)/2},\qquad\partial_i=\partial/\partial w_i,
+\]
+so that $\partial_iF_s(x)=\ip{\mathsf d_i}{s}\,\overline{\ip{c_x}{s}}$. Each $\mathsf d_i$ is orthogonal to $c_x$ because $F_x$ is
+maximal at $x$, and a section $s$ is orthogonal to all of them if $F_s$ has a positive maximum at $x$.
+Their Gram matrix is $\partial\bar\partial\Phi(x)$ or its transpose, hence $I+O(k^{-1/2})$. Let $e_{11},\dots,e_{1n}$
+be their orthonormalisation. Define
+\begin{equation}\label{eq:Sigma}
+\Sigma_x=2^n\int_X\proj{c_y}\,F_x(y)\,d\nu(y)=2^nT_k(F_x).
+\end{equation}
+Then $\tr\Sigma_x=2^n$.
+
+\begin{lemma}\label{lem:frame}
+\phantomsection\label{n:in-frame}There are orthonormal vectors $e_m=e_m(x)$, $\abs m\le D$, with $e_0=c_x$ and with the vectors of degree one equal to
+$e_{11},\dots,e_{1n}$, such that $\Gamma_x=\sum_{\abs m\le D}2^{-\abs m}\proj{e_m}$ satisfies
+\[
+\norm{\Sigma_x-\Gamma_x}\le\eta_k:=2^{-D}+Ck^{-1/5},\qquad
+\abs{\ip{e_m}{(\Sigma_x-\Gamma_x)e_{m'}}}\le Ck^{-1/5}.
+\]
+The number $\eta_k$ is smaller than every negative power of $\log k$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:zeta}Let $\zeta_m(w)=(m!)^{-1/2}w^me^{-\abs w^2/2}$, an orthonormal system in $L^2(\C^n,dA/\pi^n)$. Let $R=(\log k)^2$,
+let $\vartheta$ be a cut-off equal to $1$ for $\abs w\le R$ and to $0$ for $\abs w\ge2R$, let
+$B=\{\abs w<3R\}$, and let $U$ carry functions in $L^2(B,dA/\pi^n)$ isometrically to sections of $L^k$ supported
+near $x$, by multiplication with the unit frame and a positive density $(k/2\pi)^{n/2}(1+O(k^{-1/2}\abs w))$. By
+(K2) and the Schur test,
+\[
+U^*\Pi_kU=1_BP1_B+\mathsf E_B,\qquad\norm{\mathsf E_B}\le k^{-1/2}(\log k)^C .
+\]
+Put $e'_m=\Pi_kU(\vartheta\zeta_m)$. Then
+$\ip{e'_m}{e'_{m'}}=\ip{\vartheta\zeta_m}{(P+\mathsf E_B)\vartheta\zeta_{m'}}$, and
+$(1-P)(\vartheta\zeta_m)=(1-P)((\vartheta-1)\zeta_m)$ has norm $O(e^{-cR^2})$ for $\abs m\le D$. Hence the Gram
+matrix of the $e'_m$ is $I+O(k^{-1/2}(\log k)^C)$ and $\norm{e'_m-U(\vartheta\zeta_m)}\le k^{-1/4}(\log k)^C$. By (K2),
+$U^*c_x=\zeta_0+O(k^{-1/2}(\log k)^C)$ pointwise on $B$, a ball whose volume is a power of $\log k$, and $c_x$ has
+negligible norm outside it by (K3). Hence $\norm{c_x-e'_0}\le k^{-1/2}(\log k)^C$. By (K2) with one derivative the
+same bound holds for $\norm{e_{1i}-e'_m}$, where $m$ is the $i$-th unit multi-index. Apply the Gram--Schmidt process
+to $c_x$, the $e_{1i}$ and the $e'_m$ with $\abs m\ge2$, in this order. It gives the $e_m$, with
+$\norm{e_m-e'_m}\le k^{-1/2}(\log k)^C$ and therefore $\norm{e_m-U(\vartheta\zeta_m)}\le k^{-1/4}(\log k)^C$.
+
+Next, let $G(w)=e^{-\abs w^2}$. By \cref{lem:consequences}, $F_x=G+O(k^{-1/2}(\log k)^C)$ for $\dk\le R$ and $F_x$ is
+negligible beyond, and by (K3) the kernel $\Pi_k$ is negligible between the region $\{\dk<R\}$ and the complement of
+the image of $B$. Writing $\Sigma_x=2^n\Pi_kF_x\Pi_k$, one obtains
+\[
+\Sigma_x=2^n\,U\,1_BPGP1_B\,U^*+O\bigl(k^{-1/4}(\log k)^C\bigr).
+\]
+In the Bargmann space
+\[
+2^nPGP=\sum_{m\in\N^n}2^{-\abs m}\proj{\zeta_m},
+\]
+since this is the Toeplitz operator with the radial symbol $2^ne^{-\abs w^2}$ and
+$\int\abs{\zeta_m}^2e^{-\abs w^2}dA/\pi^n=2^{-n-\abs m}$. The terms with $\abs m>D$ have norm at most $2^{-D}$, and
+their matrix elements between the $\zeta_m$ with $\abs m\le D$ vanish. The two bounds follow, since there are
+$O((\log\log k)^{2n})$ multi-indices with $\abs m\le D$.
+\end{proof}
+
+\section{Lieb's inequality with a defect}\label{sec:defect}
+The inequality and its defect can be seen on the states of \cref{fig:defect}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a,width=0.47\linewidth,height=5.2cm,xlabel={$s=\abs z^2$},ylabel={$F_m$},xmin=0,xmax=9,ymin=0,ymax=1.05,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize}]
+\addplot[blue!70!black,thick,domain=0:9,samples=200]{x^0*exp(-x)/1};\addlegendentry{$m=0$}
+\addplot[red!70!black,thick,domain=0:9,samples=200]{x^1*exp(-x)/1};\addlegendentry{$m=1$}
+\addplot[green!45!black,thick,domain=0:9,samples=200]{x^2*exp(-x)/2};\addlegendentry{$m=2$}
+\addplot[orange!85!black,thick,domain=0:9,samples=200]{x^4*exp(-x)/24};\addlegendentry{$m=4$}
+\end{axis}
+\begin{axis}[at={(a.south east)},anchor=south west,xshift=1.5cm,width=0.47\linewidth,height=5.2cm,ybar,bar width=7pt,xlabel={$m$},ylabel={$\int F_m^2\,d\nu$},xtick={0,1,2,3,4,5,6,7},ymin=0,ymax=0.55,tick label style={font=\footnotesize}]
+\addplot[fill=blue!45!white,draw=blue!70!black] coordinates {(0,0.50000) (1,0.25000) (2,0.18750) (3,0.15625) (4,0.13672) (5,0.12305) (6,0.11279) (7,0.10474)};
+\end{axis}
+\end{tikzpicture}
+\caption{The defect in Lieb's inequality for $n=1$ on the Bargmann--Fock space, for the states $z^m/\sqrt{m!}$. Left: $F_m=s^me^{-s}/m!$. Right: $\int F_m^2\,d\nu=\binom{2m}{m}2^{-2m-1}$, which is the variance of $\ip{v}{Mv}$ in the model. It equals $\frac12$ only for the coherent state $m=0$.}
+\label{fig:defect}
+\end{figure}
+
+For $c\ge0$ let $E_n(c)=\sum_{j=0}^nc^j/j!$.
+
+\begin{lemma}\label{lem:bargmann}
+\phantomsection\label{n:in-bargmann}Let $\xi$ be an entire function on $\C^n$ with $\int\abs\xi^2e^{-\abs w^2}dA/\pi^n=1$, let
+$F=\abs\xi^2e^{-\abs w^2}$ and $T=\max F$, and define $c\ge0$ by $T\,E_n(c)=1$. Then
+\[
+\int_{\C^n}F^2\,\frac{dA}{\pi^n}\le 2^{-n}\,\frac{E_n(2c)}{E_n(c)^2} .
+\]
+The right side is strictly less than $2^{-n}$ when $T<1$, with a gap bounded below on $\{T\le1-\delta\}$ for every
+$\delta>0$.
+\end{lemma}
+
+The method is that of Nicola and Tilli \cite{NicolaTilli}, who prove the Faber--Krahn inequality for the Gaussian
+short-time Fourier transform in this way. A bound of the form $\int F^2\,dA/\pi^n\le 2^{-n}-c_n(1-T)$ with a
+constant $c_n>0$ also follows from the quantitative Wehrl inequality of Frank, Nicola and Tilli
+\cite[Theorem~3]{FNT}, applied to the function $t\mapsto t^2$, together with \cite[Remarks~7 and~12]{FNT}. The
+lemma gives a closed expression in $T$.
+
+\begin{proof}
+Let $m(t)$ be the Lebesgue measure of $\{F>t\}$ and $\mu(t)=m(t)/\pi^n$. Away from the zeros of $\xi$ the
+Laplacian of $\log F$ in $\R^{2n}$ is at least $-4n$. Hence, for a regular value $t$, the integral of
+$\abs{\nabla\log F}$ over $\{F=t\}$ is at most $4n\,m(t)$. By the coarea formula, $-m'(t)$ is the integral of
+$1/(t\abs{\nabla\log F})$ over the same set. The Cauchy--Schwarz inequality shows that the square of the area of
+$\{F=t\}$ is at most $4n\,m\,(-t\,m')$, and by the isoperimetric inequality in $\R^{2n}$ it is at least
+$4n^2\pi(n!)^{-1/n}m^{2-1/n}$. Hence $-t\mu'(t)\ge n(n!)^{-1/n}\mu^{1-1/n}$ for almost every $t$, that is, the
+function $(n!\,\mu(t))^{1/n}+\log t$ is non-increasing on $(0,T)$.
+
+Since $\int_0^T\mu\,dt=1$ and $T\le1$, there is $b\ge T$ with $\int_0^T\log^n(b/t)\,dt/n!=1$. The difference
+$\mu(t)-\log^n(b/t)/n!$ changes sign at most once on $(0,T)$, from positive to negative, and has integral zero.
+Therefore $\int_0^Tt\mu\,dt\le\int_0^Tt\log^n(b/t)\,dt/n!$. Substituting $t=be^{-s}$ and putting $c=\log(b/T)$,
+the condition on $b$ reads $T\,E_n(c)=1$, and $\int F^2dA/\pi^n=\int_0^T2t\mu\,dt$ is at most $2^{-n}T^2E_n(2c)$.
+Finally
+\[
+E_n(c)^2-E_n(2c)=\sum_{j,l\le n,\ j+l>n}\frac{c^{j+l}}{j!\,l!}>0\qquad(c>0),
+\]
+and $E_n(2c)/E_n(c)^2\to0$ as $c\to\infty$.
+\end{proof}
+
+For $n=1$ the bound equals $(2T-T^2)/2$. Recall that $\sigma^2=2^{-n}$.
+
+\begin{lemma}\label{lem:defect}
+There are $c_0>0$ and $C$ such that for $k$ large and every unit $s\in H_k$ with $T=\max F_s$,
+\[
+\int_XF_s^2\,d\nu\le\sigma^2\bigl(1-c_0(1-T)\bigr)+C\eta_k .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{The case $1-T\le1/25$.} Let $x$ be a maximum point of $F_s$ and write $s=\alpha c_x+r$ with $r$ orthogonal to
+$c_x$, so that $\abs\alpha^2=T$. Since $x$ is critical, $r$ is also orthogonal to $e_{11},\dots,e_{1n}$. With
+$A=\alpha f_{c_x}$ and $B=f_r$,
+\[
+\abs{A+B}^4=\abs A^4+4\abs A^2\abs B^2+2\Ree(A^2\overline B^2)+4(\abs A^2+\abs B^2)\Ree(A\overline B)+\abs B^4 .
+\]
+The integrals of these terms, divided by $\sigma^2$, are bounded as follows, up to errors $O(\eta_k)$.
+The term $\abs A^4$ contributes at most $T^2$ by \cref{lem:products}. Next,
+$\int F_{c_x}F_r\,d\nu=\sigma^2\ip r{\Sigma_xr}$, and $\Gamma_x$ is at most $1/4$ on the orthogonal complement of
+$c_x$ and the $e_{1i}$, so that the second term contributes at most $T\norm r^2=T(1-T)$. The third term is
+$O(k^{-1/2})$ by \cref{lem:pseudo}. In the fourth, $\int F_{c_x}f_{c_x}\overline{f_r}\,d\nu$ is $\sigma^2$ times
+a matrix element of $\Sigma_x$ between $c_x$ and $r$, where the corresponding element of $\Gamma_x$ vanishes,
+so that this part is $O(\eta_k)$. The other part involves $\int F_rf_{c_x}\overline{f_r}\,d\nu$, of modulus at most
+$(\int F_r^2\,d\nu)^{1/2}(\int F_{c_x}F_r\,d\nu)^{1/2}$, and contributes at most $2\sqrt T(1-T)^{3/2}$. The last
+term contributes at most $(1-T)^2$. In total
+\[
+\sigma^{-2}\int F_s^2\,d\nu\le T+2\sqrt T(1-T)^{3/2}+(1-T)^2+O(\eta_k)\le1-\tfrac12(1-T)+O(\eta_k).
+\]
+
+\emph{The case $T\le1-\delta$, where $\delta=1/25$.} It suffices to show that
+$\int F_s^2d\nu\le\sigma^2(1-\delta_1)$ for a constant $\delta_1>0$ and all large $k$. Fix a large constant $l_0$,
+put $R_0=l_0^2$, let $\chi_0(r)$ be equal to $1$ for $r\le R_0$, to $0$ for $r\ge R_0+l_0$ and linear between, and
+let $\chi_y(x)=\chi_0(\dk(x,y))$. Let $V_q=\int_{\C^n}\chi_0(\abs w)^q\,dA/\pi^n$. Then
+$\int\chi_y(x)^q\,d\nu(y)=V_q(1+o(1))$ uniformly in $x$, and $V_2/V_4\to1$ as $l_0\to\infty$. Hence
+\begin{equation}\label{eq:average}
+\int F_s^2\,d\nu=(1+o(1))\,V_4^{-1}\int d\nu(y)\int\chi_y^4F_s^2\,d\nu .
+\end{equation}
+In the coordinates at $y$ one has $F_s=\abs\xi^2e^{-\abs w^2}(1+o(1))$ with $\xi$ holomorphic on
+$\{\abs w<R_0+2l_0\}$. Let $\chi=\chi_y$ and $\gamma=\chi\xi-q$, where $q$ is the solution of
+$\bar\partial q=\xi\,\bar\partial\chi$ of minimal norm in $L^2(e^{-\abs w^2}dA/\pi^n)$; norms in this paragraph are
+those of this space. Then $\gamma$ is entire, $\norm{\gamma}\le\norm{\chi\xi}$, and by H\"ormander's estimate
+\cite{Hormander}
+\[
+\norm q^2\le\norm{\xi\,\bar\partial\chi}^2\le Cl_0^{-2}\,m_c(y),\qquad
+m_c(y)=\int_{R_0\le\dk(x,y)\le R_0+l_0}F_s\,d\nu(x).
+\]
+The interior estimate for $\bar\partial$ on unit balls, applied after multiplying by the holomorphic factor which
+moves the weight to the centre of the ball, gives $\abs qe^{-\abs w^2/2}\le C/l_0$ everywhere. Hence
+$\abs{\gamma}^2e^{-\abs w^2}\le T+C'/l_0$. Put $m_0(y)=\int\chi_y^2F_s\,d\nu$, so that
+$\norm{\gamma}^2\le m_0(y)(1+o(1))\le1+o(1)$. We claim that
+\[
+\int\abs{\gamma}^4e^{-2\abs w^2}\,\frac{dA}{\pi^n}\le\sigma^2(1-\delta_2)\,\norm{\gamma}^2(1+o(1))
+\]
+with $\delta_2>0$ depending only on $n$. If $\norm{\gamma}^2\le1-\delta/4$ this follows from Lieb's inequality, the
+case $T=1$ of \cref{lem:bargmann}. Otherwise
+$\max\abs{\gamma}^2e^{-\abs w^2}/\norm{\gamma}^2\le1-\delta/4$ once $l_0$ is large, and \cref{lem:bargmann}
+applies to $\gamma/\norm{\gamma}$. Now $\chi\xi=\gamma+q$, for every $\tau>0$ one has
+$\abs{\gamma+q}^4\le(1+\tau)\abs{\gamma}^4+C_\tau\abs q^4$, and
+$\int\abs q^4e^{-2\abs w^2}dA/\pi^n\le Cl_0^{-4}m_c(y)$. Insert this in \cref{eq:average} and use
+$\int m_0\,d\nu=V_2(1+o(1))$ and $\int m_c\,d\nu=O(V_4/l_0)$. Choosing first $\tau$ small, then $l_0$ large and then
+$k$ large gives the claim.
+\end{proof}
+
+\section{Gaussian tools}\label{sec:gauss}
+
+We record three facts about Gaussian series.
+
+\begin{lemma}\label{lem:gauss}
+Let $g_k$ be uniformly bounded and $A\subset X$ measurable.
+\begin{enumerate}
+\item[(G1)] Let $Z=\int Q(x)\,W(dx)$ with Hermitian coefficients of size $K$ and $v_Z=\norm{\int Q^2\,dV}$. Then
+$\P(\norm Z\ge r)\le 2Ke^{-r^2/(2v_Z)}$. For $Z=M^{g_k}_A$ one has $v_Z\le\max_Ag_k^2$.
+\item[(G2)] $\E\norm{M^{g_k}_A}\le C\sqrt{\log(2+\nu(A))}$.
+\item[(G3)] Suprema of the linear functionals $\tr(\Theta M^{g_k}_A)$ over a compact set of matrices $\Theta$, and
+the norms $\norm{M^{g_k}_A}$, satisfy the Borell--TIS inequality.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(G1) is Tropp's bound for matrix Gaussian series \cite[Theorem~4.1]{Tropp}, applied to Riemann sums. The bound on
+$v_Z$ follows from $\int_A\proj{c_x}g_k^2\,d\nu\le\max_Ag_k^2\,I$. For (G2), the non-commutative Khintchine
+inequality with its optimal constant \cite{Buchholz} gives
+$\E\tr M_A^{2p}\le(2p-1)!!\,(\max g_k)^{2p}\,\nu(A)$ for $M_A=M^{g_k}_A$, since $\int_A\proj{c_x}d\nu$ has trace
+$\nu(A)$ and norm at most $1$. Take $p=\lceil\log(2+\nu(A))\rceil$. For (G3) see \cite[Theorem~2.1.1]{AdlerTaylor}.
+\end{proof}
+
+\section{Localisation}\label{sec:localisation}
+
+\phantomsection\label{n:cells}Take a smooth triangulation of $X$ and subdivide its simplices of dimension $2n$ regularly into pieces of bounded
+shape and of scaled diameter comparable to $\mathcal L=(\log K)^3$. These are the \emph{cells} $D_j$. Then
+$\nu(D_j)$ is of order $\mathcal L^{2n}$. In scaled coordinates each cell is within $o(1)$ of a convex polytope, so
+that a collar of width $r\le\mathcal L$ about its boundary, or about the boundary of $D_j^{+r'}$ with
+$r'\le2\ell$, has $\nu$-measure at most $Cr\mathcal L^{2n-1}$. Here $A^{+r}=\{x:\dk(x,A)<r\}$,
+\[
+\ell=(\log K)^2,\qquad\Omega_j=D_j^{+2\ell} .
+\]
+Boundedly many of the sets $\Omega_j$ meet, and there are at most $CK/\mathcal L^{2n}$ cells. Let
+$\mathsf f_j=(1-\dk(\cdot,D_j)/\ell)_+$, $\chi_j=\mathsf f_j/(\sum_i\mathsf f_i^2)^{1/2}$ and $J_j=T_k(\chi_j)$. See
+\cref{fig:cells}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\begin{scope}
+  \fill[blue!8] (-0.45,-0.45) rectangle (3.45,3.45);
+  \fill[white] (0,0) rectangle (3,3);
+  \draw[thick] (0,0) rectangle (3,3);
+  \draw[dashed] (-0.45,-0.45) rectangle (3.45,3.45);
+  \draw[dotted,thick] (-0.9,-0.9) rectangle (3.9,3.9);
+  \node at (1.5,1.5) {$D_j$};
+  \draw[<->] (3,1.0) -- (3.45,1.0); \node[above,font=\footnotesize] at (3.22,1.0) {$\ell$};
+  \draw[<->] (3,2.2) -- (3.9,2.2); \node[above,font=\footnotesize] at (3.67,2.2) {$2\ell$};
+  \node[font=\footnotesize,anchor=south] at (1.5,3.9) {boundary of $\Omega_j=D_j^{+2\ell}$};
+  \draw[<->] (0,-1.15) -- (3,-1.15); \node[below,font=\footnotesize] at (1.5,-1.15) {$\mathcal L=(\log K)^3$};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+  \draw[->] (-0.2,0) -- (4.2,0) node[below] {\footnotesize $x$};
+  \draw[->] (0,-0.2) -- (0,2.0);
+  \draw[thick] (0,1.5) -- (2,1.5) -- (3,0) -- (4,0);
+  \draw[dashed] (2,0) -- (2,1.5);
+  \node[left,font=\footnotesize] at (0,1.5) {$1$};
+  \node[below,font=\footnotesize] at (2,0) {$\partial D_j$};
+  \node[below,font=\footnotesize] at (3,0) {$\ell$};
+  \node[above,font=\footnotesize] at (1,1.55) {$\mathsf f_j$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a cell $D_j$ in scaled coordinates, the region within distance $\ell=(\log K)^2$ where the cut-off
+$\chi_j$ is supported (shaded), and the boundary of the set $\Omega_j$ whose noise is kept (dotted). The drawing is
+not to scale, since $\ell$ is much smaller than $\mathcal L$. Right: the profile of $\mathsf f_j$ across the
+boundary of $D_j$.}
+\label{fig:cells}
+\end{figure}
+
+\begin{lemma}\label{lem:localisation}
+Let $g_k$ be uniformly bounded, write $M=M^{g_k}$ and $M_{\Omega_j}=M^{g_k}_{\Omega_j}$, and let
+$\mathsf E=I-\sum_jJ_j^2$. Then $0\le\mathsf E$, $\norm{\mathsf E}\le C\ell^{-2}$, and with probability $1-o(1)$
+\begin{equation}\label{eq:ims}
+\Bigl\lVert M-\sum_jJ_j\,M_{\Omega_j}J_j\Bigr\rVert\le C(\log K)^{-3}
+\qquad\text{and}\qquad
+\lmax(M)\le\max_j\lmax(M_{\Omega_j})^++C(\log K)^{-3} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $J_j^2\le T_k(\chi_j^2)$, one has $\mathsf E\ge0$, and identically
+\[
+M=\sum_jJ_jMJ_j+\tfrac12(\mathsf EM+M\mathsf E)+\tfrac12\sum_j[J_j,[J_j,M]] .
+\]
+Let $\Pi(x,y)=\ip{c_x}{c_y}$, the reproducing kernel in $L^2(\nu)$ of the space of functions $f_v$, and let
+$\Delta(x,y)^2=\sum_j(\chi_j(x)-\chi_j(y))^2$, so that $\Delta\le C\min(1,\dk(x,y)/\ell)$. By
+\cref{lem:consequences} and the Schur test the kernels $\abs\Pi\Delta^a$, $a=0,1,2$, define operators of norm
+$O(\ell^{-a})$.
+
+\emph{The operator $\mathsf E$.} One has $\ip v{\mathsf Ev}=\sum_j\norm{(1-\Pi)(\chi_jf_v)}^2$ and
+\[
+(1-\Pi)(\chi_jf_v)(x)=\int\Pi(x,y)\bigl(\chi_j(x)-\chi_j(y)\bigr)f_v(y)\,d\nu(y),
+\]
+so that $\norm{\mathsf E}\le C\ell^{-2}$.
+
+\emph{The double commutator.} It equals $\int Q(x)\,\rho_k^{1/2}g_k\,W(dx)$ with
+$Q(x)=\sum_j[J_j,[J_j,\proj{c_x}]]$. Put $c=c_x$, $R_j=J_j-\chi_j(x)$ and $s=\sum_jR_j^2c$. Then
+\[
+Q(x)y=s\,\ip cy+c\,\ip sy-2\sum_jR_jc\,\ip{R_jc}{y}.
+\]
+Here (i) $\sum_j\norm{R_jc}^2\le\int\Delta(x,z)^2F_x(z)\,d\nu(z)\le C\ell^{-2}$; (ii)
+$\int\sum_j\abs{\ip{R_jc_x}{y}}^2d\nu(x)\le C\ell^{-2}\norm y^2$, because
+$\ip{R_jc_x}{y}=-(1-\Pi)(\chi_jf_y)(x)$; (iii) since $\ip sy=\sum_j\ip{R_jc}{R_jy}$,
+\[
+\abs{\ip{s}{y}}\le\iint\abs{\Pi(x,z)}\,\Delta(x,z)\,\abs{\Pi(z,z')}\,\Delta(x,z')\,\abs{f_y(z')}\,d\nu(z)\,d\nu(z'),
+\]
+and $\Delta(x,z')\le\Delta(x,z)+\Delta(z,z')$ gives $\int\abs{\ip{s}{y}}^2d\nu(x)\le C\ell^{-4}\norm y^2$; (iv)
+$\norm s\le C\ell^{-2}$ by the same inequality. Hence $\int\norm{Q(x)y}^2d\nu(x)\le C\ell^{-4}\norm y^2$, and by
+(G1) the double commutator has norm $O(\ell^{-2}\sqrt{\log K})$ with probability $1-o(1)$. By (G1) also
+$\norm M\le C\sqrt{\log K}$, so that $\norm{\mathsf EM+M\mathsf E}\le C\ell^{-2}\sqrt{\log K}$.
+
+\emph{The noise outside $\Omega_j$.} For $y\notin\Omega_j$,
+$\norm{J_jc_y}^2\le\int\chi_j^2F_y\,d\nu\le\int_{\dk(x,y)\ge\ell}F_y\,d\nu(x)$, which by (K3) is at most
+$\exp(-c(\log K)^2)$. By (G1) the sum over $j$ of the norms of $J_j(M-M_{\Omega_j})J_j$ is therefore
+negligible. This proves the first bound in \cref{eq:ims}. The second follows, since
+$\sum_j\ip{J_jy}{M_{\Omega_j}J_jy}\le\max_j\lmax(M_{\Omega_j})^+\sum_j\norm{J_jy}^2$ and
+$\sum_j\norm{J_jy}^2\le\norm y^2$.
+\end{proof}
+
+\section{The local data at a point}\label{sec:local}
+
+\phantomsection\label{n:data}In this section and the next two, $g_k=1$. For $x\in X$ let
+\[
+h=\ip{c_x}{Mc_x},\qquad\beta=(\ip{e_{1i}}{Mc_x})_{i\le n},\qquad b=(\ip{e_m}{Mc_x})_{2\le\abs m\le D},
+\]
+and let $b_\perp$ be the component of $Mc_x$ orthogonal to all $e_m$ with $\abs m\le D$. In the \emph{model},
+$h$ is a real Gaussian variable of variance $\sigma^2$, the $\beta_i$ and $b_m$ are complex circular Gaussian
+variables with $\E\abs{\beta_i}^2=\sigma^2/2$ and $\E\abs{b_m}^2=\sigma^22^{-\abs m}$, and all are independent. We
+write $\P_\circ$ and $\E_\circ$ for probabilities and expectations in the model.
+
+\begin{lemma}\label{lem:data}
+Uniformly in $x$ and in the measurable set $\mathcal A$,
+\[
+\P\bigl((h,\beta,b)\in\mathcal A\bigr)=(1+o(1))\,\P_\circ\bigl((h,\beta,b)\in\mathcal A\bigr)
++O\bigl(\exp(-k^{1/10}/5)\bigr).
+\]
+The covariance of $(h,\beta,b)$ is at most $(1+k^{-1/7})$ times that of the model. For $u$ of order
+$\sqrt{\log K}$ one has $\P(\norm{b_\perp}>u^{-10})\le\exp(-u^{10})$.
+\end{lemma}
+
+\begin{proof}
+For vectors $y,z$ one has
+\[
+\E\bigl[\ip{y}{Mc_x}\overline{\ip{z}{Mc_x}}\bigr]=\int\ip{y}{c_w}F_x(w)\ip{c_w}{z}\,d\nu(w)
+=\sigma^2\ip{y}{\Sigma_xz}.
+\]
+The pseudo-covariances $\E[\ip{y}{Mc_x}\ip{z}{Mc_x}]$ are the integrals of
+\cref{lem:pseudo}, hence $O(k^{-1/2})$ when $y$ or $z$ is orthogonal to $c_x$. By \cref{lem:frame} the real
+covariance matrix $\mathsf C_k$ of $(h,\beta,b)$ differs from that of the model, $\mathsf C$, by entries
+$O(k^{-1/5})$. The dimension is polynomial in $\log\log k$, and the smallest eigenvalue of $\mathsf C$ is at least
+$\sigma^22^{-D}/2=k^{-o(1)}$. Hence $\mathsf C_k=\mathsf C^{1/2}(I+\mathsf H)\mathsf C^{1/2}$ with
+$\norm{\mathsf H}\le k^{-1/7}$. The ratio of the two densities is
+\[
+\det(I+\mathsf H)^{-1/2}\exp\bigl(-\tfrac12z^{\mathsf T}\bigl((I+\mathsf H)^{-1}-I\bigr)z\bigr),
+\]
+where $z$ is the data vector multiplied by $\mathsf C^{-1/2}$. This is $1+o(1)$ for $\abs z^2\le k^{1/10}$, and the
+complement has probability at most $\exp(-k^{1/10}/5)$ under both laws. For $b_\perp$,
+\[
+\E\norm{b_\perp}^2=\sigma^2\Bigl(\tr\Sigma_x-\sum_{\abs m\le D}\ip{e_m}{\Sigma_xe_m}\Bigr)
+\le C\bigl(D^n2^{-D}+k^{-1/6}\bigr),
+\]
+because $\sum_{m\in\N^n}2^{-\abs m}=2^n=\tr\Sigma_x$. This is smaller than every power of $1/u$, and Gaussian
+concentration gives the bound.
+\end{proof}
+
+For a vector $b=(b_m)$ let
+\begin{equation}\label{eq:Z}
+Z(b)=\sum_{2\le\abs m\le D}\frac{\abs{b_m}^2}{1-2^{-\abs m}} .
+\end{equation}
+In the model, for $a$ near $1$,
+\begin{equation}\label{eq:kappa}
+\E_\circ\exp\bigl(aZ(b)/\sigma^2\bigr)=\prod_{d=2}^{D}\Bigl(1-\frac{a}{2^d-1}\Bigr)^{-N_d},
+\end{equation}
+which tends to $\kappa_n$ as $a\to1$ and $D\to\infty$, and $\E_\circ\exp(2aZ(b)/\sigma^2)$ stays bounded. By the
+covariance bound of \cref{lem:data} the same upper bound $O(1)$ holds under the true law.
+
+\section{One cell: the upper bound}\label{sec:upper}
+
+\phantomsection\label{n:upper}Fix constants $0<c_1<c_2$, let $c_1\sqrt{\log K}\le u\le c_2\sqrt{\log K}$, and put
+\[
+P_0=\frac{\sigma\,e^{-u^2/(2\sigma^2)}}{u\sqrt{2\pi}},\qquad\gamma=u^{-2/5},\qquad\epsilon=u^{-1/2},\qquad
+d_*=10\sqrt{\log u}.
+\]
+Since $\sigma^2=2^{-n}$, the number $p_n(u)$ of \cref{eq:pn} equals $\kappa_n2^{n^2-n}u^{2n}P_0$. Throughout this
+section and the next one $g_k=1$.
+
+\begin{proposition}\label{prop:upper}
+Uniformly over $\Omega=D_j$ or $\Omega_j$,
+\[
+\P\bigl(\lmax(M_\Omega)\ge u\bigr)\le(1+o(1))\,p_n(u)\,\nu(\Omega).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\lambda=\lmax(M_\Omega)$, let $v$ be a unit top eigenvector, and for $y\in H_k$ put
+$\theta(y)=\int_{\Omega^c}F_y^2\,d\nu$, with $\theta_x=\theta(c_x)$. \phantomsection\label{n:events}By (G2),
+$E_0=\E\norm{M_\Omega}=O(\sqrt{\log u})$. We call an event negligible if its probability is $o(P_0)$.
+
+\medskip\noindent\emph{Step 1: negligible events.} The variance of $\ip y{M_\Omega y}$, for a unit vector $y$, is
+$\int_\Omega F_y^2\,d\nu\le\sigma^2(1+C/k)$ by \cref{lem:products}. All bounds in this step follow from this and
+(G3).
+
+(E1) The event $\lambda\ge u+u^{1/5}$ is negligible.
+
+(E2) The event that some unit $y$ with $\max F_y\le1-\gamma$ has $\ip y{M_\Omega y}\ge u$ is negligible. By
+\cref{lem:defect} the variance is at most $\sigma^2(1-c_0\gamma/2)$, because $u^2\eta_k\to0$. The exponent therefore
+gains a term of order $u^2\gamma=u^{8/5}$, which is larger than $uE_0$.
+
+(E3) The event that some unit $y$ with $\theta(y)\ge u^{-1/2}$ has $\ip y{M_\Omega y}\ge u$ is negligible, since the
+variance is at most $\sigma^2(1+C/k)-u^{-1/2}$.
+
+(E4) The event that $\lambda\ge u$ and $\lambda_{\min}(M_\Omega)\le-u/2$ is negligible. On it there are orthonormal
+$y,z$ with $\ip y{M_\Omega y}-\ip z{M_\Omega z}\ge3u/2$, and the variance of this difference is
+$\int_\Omega(F_y-F_z)^2d\nu\le2\sigma^2(1+C/k)$. The probability is at most
+$\exp\bigl(-\tfrac98\,u^2(1+o(1))/(2\sigma^2)\bigr)$.
+
+(E5) Choose points $x_q\in\Omega^{+2}$ such that every point of $\Omega^{+1}$ is within $\dk\le1/u$ of one of them;
+there are at most $u^C$ of them. Let $h_q=\ip{c_{x_q}}{M_\Omega c_{x_q}}$, $s_q^2=\Var h_q$ and
+$\Sigma'_q=\E[M_\Omega h_q]/s_q^2$. Fix a large constant $C_0$. The event that some $q$ with
+$\theta_{x_q}\le C_0u^{-1/2}$ has $h_q\ge u-u^{7/10}$ and $\norm{M_\Omega-h_q\Sigma'_q}\ge u^{9/10}$ is negligible.
+Indeed $\norm{\Sigma'_q}\le2$ by \cref{lem:products}, and the matrix $M_\Omega-h_q\Sigma'_q$ is independent of $h_q$,
+has variances at most $\sigma^2(1+C/k)$ and has expected norm $O(E_0+1)$. The probability for one $q$ is at most
+$\exp\bigl(-(u-u^{7/10})^2(1+o(1/u))/(2\sigma^2)-cu^{9/5}\bigr)$, and $u^{9/5}$ is larger than $u^{17/10}$.
+
+Let $\mathcal G$ be the event that $\lambda\ge u$ and that none of the events in (E1)--(E5) occurs.
+
+\phantomsection\label{n:good}\medskip\noindent\emph{Step 2: the top eigenvector is nearly coherent.} On $\mathcal G$ let $x_*$ be a maximum
+point of $F_v$. By (E2), $F_v(x_*)\ge1-\gamma$. Write $v=\alpha_*c_{x_*}+y_*$ with $y_*$ orthogonal to $c_{x_*}$, so
+that $\norm{y_*}^2\le\gamma$. By (E3), \cref{lem:products} and Minkowski's inequality,
+$\theta_{x_*}^{1/4}\le(u^{-1/8}+\norm{y_*}(1+o(1)))/\abs{\alpha_*}$. Hence $\theta_x\le C_0u^{-1/2}$ whenever
+$\dk(x,x_*)\le3/u$, by \cref{eq:lipschitz}. Since $\theta_x$ is bounded below when $\dk(x,\Omega)\ge1$, we get
+$x_*\in\Omega^{+1}$. Now let $\dk(x,x_*)\le2/u$. Then $F_v(x)\ge1-2\gamma$. The number $h(x)=\ip{c_x}{M_\Omega c_x}$
+satisfies $h(x)\le\lambda$ and, since $v$ is an eigenvector,
+\[
+h(x)\ge\lambda F_v(x)+\lambda_{\min}(M_\Omega)\,(1-F_v(x))\ge u-3u^{3/5},
+\]
+where (E4) was used. Choose $x_q$ with $\dk(x_q,x_*)\le1/u$. Then (E5) does not occur at $q$, so that
+$M_\Omega=h_q\Sigma'_q+O(u^{9/10})$. We have $\norm{\Sigma'_q-\Sigma_{x_q}}\le C\theta_{x_q}^{1/2}+C\eta_k$ by
+H\"older's inequality, $\norm{\Sigma_x-\Sigma_{x_q}}\le C/u$ by \cref{lem:products} and \cref{eq:lipschitz},
+$\ip{c_x}{\Sigma_xc_x}=1+O(\eta_k)$, and $\Sigma_x$ is close to $\Gamma_x$ by \cref{lem:frame}. Therefore, for
+$\dk(x,x_*)\le2/u$,
+\begin{equation}\label{eq:G}
+M_\Omega=h(x)\,\Gamma_x+M',\qquad\norm{M'}\le Cu^{9/10}.
+\end{equation}
+
+\medskip\noindent\emph{Step 3: the Schur complement.} \phantomsection\label{n:schur}Fix such an $x$, drop it from the notation, and let $Q$ be
+the orthogonal projector onto the complement of $c_x,e_{11},\dots,e_{1n}$. The operator $\Gamma_x$ commutes with $Q$,
+equals $1$ on $c_x$ and $1/2$ on the $e_{1i}$, and $\norm{Q\Gamma_xQ}=1/4$. Put $b_0=QM_\Omega c_x$, let
+$b_1\colon\C^n\to\operatorname{ran}Q$ be $z\mapsto\sum_iz_iQM_\Omega e_{1i}$, and let $A=QM_\Omega Q$. By
+\cref{eq:G}, $\norm{b_1}\le Cu^{9/10}$ and $\lambda-A\ge u/2$ on $\operatorname{ran}Q$; let $R=(\lambda-A)^{-1}$
+there. Let $\beta=(\ip{e_{1i}}{M_\Omega c_x})_i$ and
+\[
+t=\beta+b_1^*Rb_0\in\C^n,\qquad
+S=\lambda-\bigl(\ip{e_{1i}}{M_\Omega e_{1j}}\bigr)_{i,j}-b_1^*Rb_1 .
+\]
+Write $v=\alpha c_x+\sum_i\zeta_ie_{1i}+y$ with $y\in\operatorname{ran}Q$. The three components of
+$M_\Omega v=\lambda v$ are
+\begin{equation}\label{eq:schur}
+y=R(\alpha b_0+b_1\zeta),\qquad S\zeta=\alpha t,\qquad(\lambda-h-\ip{b_0}{Rb_0})\,\alpha=\ip t\zeta .
+\end{equation}
+By \cref{eq:G} and the bounds on $h$ and $\lambda$, $S=(\lambda-h/2)I+O(u^{9/10})=(u/2)(I+O(u^{-1/10}))$. Since
+$\abs\alpha^2=F_v(x)\neq0$, we get $\zeta=\alpha S^{-1}t$ and
+\begin{equation}\label{eq:I}
+\lambda=h+\ip{b_0}{Rb_0}+\ip t{S^{-1}t}.
+\end{equation}
+Also $\lambda-A\ge h(1-Q\Gamma_xQ)-Cu^{9/10}\ge h(1-Cu^{-1/10})(1-Q\Gamma_xQ)$ on $\operatorname{ran}Q$. Hence, with
+$Z_0=\ip{b_0}{(1-Q\Gamma_xQ)^{-1}b_0}$,
+\[
+\ip{b_0}{Rb_0}\le(1+Cu^{-1/10})\,Z_0/h .
+\]
+
+\medskip\noindent\emph{Step 4: how large the set of good points is.} Let
+\phantomsection\label{n:V}$\mathsf V(x)=\bigl(\ip{e_{1i}(x)}{v}/\ip{c_x}{v}\bigr)_i=\zeta/\alpha=S^{-1}t$, and take the coordinates $w$ of
+\cref{sec:coordinates} at $x_*$. Then
+\[
+\log F_v=\log\abs{\alpha_*}^2+\log F_{x_*}+\log\Bigl\lvert1+\frac{f_{y_*}}{\alpha_*f_{c_{x_*}}}\Bigr\rvert^2 .
+\]
+The quotient $f_{y_*}/f_{c_{x_*}}$ is holomorphic and $O(\gamma^{1/2})$ on $\{\abs w\le2\}$, hence
+$O(\gamma^{1/2})$ in $C^2$ on $\{\abs w\le1\}$, and $\log F_{x_*}=-\abs w^2+O(k^{-1/3})$ in $C^2$ by (K2). Both $F_v$
+and $F_{x_*}$ are critical at $w=0$. Hence $\nabla\log F_v=-2w+\mathsf r(w)$ with $\mathsf r(0)=0$ and a Lipschitz
+constant of $\mathsf r$ at most $C(\gamma^{1/2}+k^{-1/3})$. The number $\abs{\mathsf V(x)}$ is the length of
+$\partial\log F_v$ at $x$ in the Fubini--Study metric, which is flat up to a factor $1+o(1)$ here. Consequently
+\[
+\abs{\mathsf V(x)}=(1+O(\gamma^{1/2}))\,\abs{w(x)}\qquad(\abs{w(x)}\le1/u).
+\]
+Recall that $\nu\{\abs w\le r\}=(1+o(1))\,r^{2n}/n!$. Let $r=(2\epsilon/u)(1-Cu^{-1/10})$. The set
+$\{\abs w\le1/u,\ \abs{\mathsf V}\le r\}$ has $\nu$-measure at least $(1-o(1))(2\epsilon/u)^{2n}/n!$, and on it
+$\abs t=\abs{S\mathsf V}\le\epsilon$. By \cref{eq:I} and \cref{eq:schur}, on this set
+\begin{align}
+&h+(1+Cu^{-1/10})\,Z_0/h\ge u-Cu^{-2},\tag{C1}\\
+&\abs\beta\le\epsilon+(C/u)\,\norm{b_0}\,\norm{b_1},\tag{C2}
+\end{align}
+with $u-u^{7/10}\le h\le u+u^{1/5}$. On the larger set $\{\abs w\le1/u\}$, of measure $(1+o(1))u^{-2n}/n!$, one has
+$\abs t\le1$ and
+\begin{equation}
+h+(1+Cu^{-1/10})\,Z_0/h\ge u-C/u.\tag{C1$'$}
+\end{equation}
+\phantomsection\label{n:deep}Let $\mathrm{Deep}=\{x:\dk(x,\Omega^c)\ge d_*\}$ and $\mathrm{Layer}=\{x\in\Omega^{+2}:\dk(x,\Omega^c)<3d_*\}$. Using
+the smaller set when $\dk(x_*,\Omega^c)\ge2d_*$ and the larger one otherwise, we obtain
+\begin{multline*}
+1_{\mathcal G}\le(1+o(1))\,n!\Bigl(\frac{u}{2\epsilon}\Bigr)^{2n}\int_{\mathrm{Deep}}1_{\mathrm{(C1),(C2)}}\,d\nu\\
++(1+o(1))\,n!\,u^{2n}\int_{\mathrm{Layer}}1_{\mathrm{(C1')},\ \theta_x\le C_0u^{-1/2}}\,d\nu .
+\end{multline*}
+Here the conditions include the stated bounds on $h$. It remains to bound, for one point $x$, the probabilities of
+the two sets of conditions.
+
+\medskip\noindent\emph{Step 5: deep points.} Let $x\in\mathrm{Deep}$. We have
+$\E\norm{M_{\Omega^c}c_x}^2=\int_{\Omega^c}F_x\,d\nu\le u^{-99}$ by \cref{eq:tail}, and, by the proof of
+\cref{lem:frame}, $\E\norm{M_{\Omega^c}e_{1i}}^2\le u^{-90}$. So outside an event of probability
+$\exp(-cu^{40})$ these norms are at most $u^{-20}$, and $h,\beta,b_0,b_1$ formed with $M_\Omega$ agree with those
+formed with $M$ up to $u^{-20}$. We may also discard the events $\norm{b_0}+\norm{b_1}>u^2$, of probability
+$\exp(-cu^4)$, and $\norm{b_\perp}>u^{-10}$ (\cref{lem:data}). Now all quantities are those of the full noise,
+$Z_0=Z(b)+O(u^{-18})$, and (C1), (C2) hold with additional errors $u^{-8}$.
+
+(i) Suppose that $(C/u)\norm{b_0}\norm{b_1}+u^{-8}\le\epsilon u^{-1/5}$. Then $\abs\beta\le\epsilon(1+u^{-1/5})$,
+which is a condition on $(h,\beta,b)$. By \cref{lem:data} we may compute in the model, where the three are
+independent. There
+\[
+\P_\circ\bigl(\abs\beta\le\epsilon(1+u^{-1/5})\bigr)=(1+o(1))\,\frac{2^{n(n+1)}\epsilon^{2n}}{n!},
+\]
+and $h\ge u-s$ with $0\le s\le\min\bigl(2u^{7/10},Cu^{-2}+(1+o(1))Z(b)/u\bigr)$, so that
+$\P_\circ(h\ge u-s\mid b)\le(1+o(1))P_0e^{us/\sigma^2}$. By \cref{eq:kappa} the probability of (C1) and (C2) in this
+case is at most
+\[
+(1+o(1))\,\frac{2^{n(n+1)}\epsilon^{2n}}{n!}\,\kappa_nP_0 .
+\]
+
+(ii) Otherwise $\norm{b_0}\norm{b_1}\ge cu^{3/10}$. We regress on $h$: write $b=h\mathsf q+b'$ and
+$b_1=h\mathsf q_1+b_1'$ with $b',b_1'$ independent of $h$. By \cref{lem:frame} and since $\Gamma_x$ preserves the
+blocks, $\norm{\mathsf q},\norm{\mathsf q_1}\le C\eta_k$. Conditioning on $(b',b_1')$ and using the Cauchy--Schwarz
+inequality, the probability is at most
+\[
+CP_0\Bigl(\E\,e^{2(1+o(1))Z(b')/\sigma^2}\Bigr)^{1/2}\P\bigl(\norm{b'}\,\norm{b_1'}\ge c'u^{3/10}\bigr)^{1/2}
+\le CP_0\,e^{-cu^{3/10}}=o(\epsilon^{2n}P_0).
+\]
+Hence $\P(\mathrm{(C1),(C2)})\le(1+o(1))\,2^{n(n+1)}\epsilon^{2n}\kappa_nP_0/n!$.
+
+\medskip\noindent\emph{Step 6: points near the boundary.} Let $x\in\mathrm{Layer}$ with
+$\theta=\theta_x\le C_0u^{-1/2}$. Only the noise of $\Omega$ is used. We have
+$s_x^2=\Var h=\int_\Omega F_x^2\,d\nu=\sigma^2-\theta+O(\eta_k)$. Write $b_0=h\mathsf q+b^\circ$ with $b^\circ$
+independent of $h$. For $z\in\operatorname{ran}Q$,
+\[
+\ip z{\mathsf q}\,s_x^2=\int_\Omega\overline{f_z}\,f_{c_x}F_x\,d\nu
+=\sigma^2\ip z{\Sigma_xc_x}-\int_{\Omega^c}\overline{f_z}\,f_{c_x}F_x\,d\nu .
+\]
+The first term is $O(\eta_k\norm z)$, and by H\"older's inequality and \cref{lem:products} the second is at most
+$C\theta^{3/4}\norm z$. So $\norm{\mathsf q}\le C(\theta^{3/4}+\eta_k)$. The covariance of $b^\circ$ is at most that
+of $QM_\Omega c_x$, hence at most that of $QMc_x$, which is an integral of non-negative matrices over a larger set.
+So outside a negligible event the component of $b^\circ$ orthogonal to the frame has norm at most $u^{-10}$, and the
+number $Z^\circ$, obtained by applying \cref{eq:Z} to the frame components of $b^\circ$, satisfies
+$\E\,e^{(1+o(1))Z^\circ/\sigma^2}=O(1)$, by Jensen's inequality and \cref{lem:data}. With $\tau_\circ=u^{-1/16}$,
+\[
+Z_0/h\le(1+\tau_\circ)\,Z^\circ/h+(C/\tau_\circ)\,h\,(\theta^{3/2}+\eta_k^2)+o(1/u),
+\]
+and the middle term is at most $Cu^{13/16}\theta+o(1/u)$. So (C1$'$) requires $h\ge u-s$ with
+\[
+s=\min\bigl(u^{7/10},\;C/u+(1+o(1))Z^\circ/u+Cu^{13/16}\theta\bigr).
+\]
+Now
+\[
+-\frac{(u-s)^2}{2s_x^2}\le-\frac{u^2}{2\sigma^2}-cu^2\theta+(1+o(1))\frac{Z^\circ}{\sigma^2}+Cu^{29/16}\theta+C,
+\]
+and the loss $u^2\theta$ is larger than the gain $u^{29/16}\theta$. Hence
+$\P(\mathrm{(C1')}\mid b^\circ)\le CP_0e^{(1+o(1))Z^\circ/\sigma^2}$ and $\P(\mathrm{(C1')})\le CP_0$.
+
+\medskip\noindent\emph{Conclusion.} Take expectations in the bound for $1_{\mathcal G}$ and use
+$\nu(\mathrm{Layer})=O(d_*/\mathcal L)\,\nu(\Omega)$. Since
+\[
+n!\Bigl(\frac{u}{2\epsilon}\Bigr)^{2n}\cdot\frac{2^{n(n+1)}\epsilon^{2n}}{n!}=2^{n^2-n}u^{2n},
+\]
+we get $\P(\mathcal G)\le(1+o(1))\,\kappa_n2^{n^2-n}u^{2n}P_0\,\nu(\Omega)$. The events of Step~1 have probability
+$o(P_0)$.
+\end{proof}
+
+\section{One cell: the lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+For a cell $D_j$ let $\mathcal B_j$ be the event that $M_{D_j}$ has a simple largest eigenvalue
+$\lambda\ge u+u^{-5/4}$ with a unit eigenvector $v$ such that $\int_{D_j^c}F_v^2\,d\nu\le u^{-3}$. Then
+$\P(\mathcal B_j)\ge(1-o(1))\,p_n(u)\,\nu(D_j)$, uniformly in $j$.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{n:lower}Write $D$ for $D_j$ and $\mathcal B$ for $\mathcal B_j$. Take $x$ with $\dk(x,D^c)\ge d_*$, and let
+$h,\beta,b,b_1$ and $b_0=QMc_x$ be formed with the whole noise. Put $h_D=\ip{c_x}{M_Dc_x}$. Let $\mathcal C(x)$ be
+the set of conditions
+\begin{gather*}
+u-\sqrt u\le h\le u+1,\qquad h+(1-2Cu^{-1/10})\,Z(b)/h\ge u+2u^{-5/4},\qquad Z(b)\le u^{1/20},\\
+\norm{b_1}^2\le u^{1/10},\qquad\abs\beta\le\epsilon(1-u^{-1/5}),\qquad\norm{M_D-h_D\Sigma_x}\le u^{9/10},
+\end{gather*}
+and let $\mathcal T(x)$ be the conditions $\norm{M_{D^c}c_x},\norm{M_{D^c}e_{1i}}\le u^{-20}$ and
+$\norm{b_\perp}\le u^{-10}$.
+
+\emph{The conditions imply $\mathcal B$.} By \cref{lem:frame}, $M_D=h_D\Gamma_x+M'$ with
+$\norm{M'}\le Cu^{9/10}$, so by Weyl's inequality $M_D$ has one eigenvalue $\lambda=h_D+O(u^{9/10})$ and all the
+others are at most $h_D/2+O(u^{9/10})$; also $\lambda\ge h_D$. The equations \cref{eq:schur} hold for $M_D$, with
+$S=(u/2)(I+o(1))$. If $\alpha=0$ then $\zeta=0$ and $y=0$, so $\alpha\neq0$. Now
+$\lambda-A\le h_D(1-Q\Gamma_xQ)+Cu^{9/10}$, so that $\ip{b_0}{Rb_0}$, computed for $M_D$, is at least
+$(1-Cu^{-1/10})Z_D/h_D$, where $Z_D$ is the corresponding quadratic form and $Z_D\ge Z(b)-u^{-18}$. By \cref{eq:I},
+\[
+\lambda\ge h_D+\ip{b_0}{Rb_0}\ge u+u^{-5/4}.
+\]
+Next $\abs{b_1^*Rb_0}\le Cu^{-1}u^{1/20}u^{1/40}=o(\epsilon u^{-1/5})$, so that $\abs t\le\epsilon$,
+$\abs\zeta\le3\epsilon/u$ and $\norm y\le Cu^{-39/40}$. Thus $v=\alpha c_x$ plus a vector of norm at most
+$Cu^{-39/40}$, and $(\int_{D^c}F_v^2\,d\nu)^{1/4}\le\theta_x^{1/4}+Cu^{-39/40}$ with $\theta_x=\int_{D^c}F_x^2\,d\nu
+\le u^{-99}$. This gives $\mathcal B$.
+
+\emph{The set of such $x$ is small.} The vector $v$ is the same for all of them up to a phase, and
+$\abs{\ip{c_x}v}=1-o(1)$, so that $x$ is within $\dk=o(1)$ of a maximum point $x_*$ of $F_v$. By Step~4 of the proof
+of \cref{prop:upper}, now with $\norm{y_*}=o(1)$, one has $\abs{\mathsf V(x)}=(1+o(1))\dk(x,x_*)$, and
+$\abs{\mathsf V(x)}=\abs{S^{-1}t}\le(2\epsilon/u)(1+o(1))$. So
+$\nu\{x:\mathcal C(x),\mathcal T(x)\}\le1_{\mathcal B}\,(1+o(1))\,(2\epsilon/u)^{2n}/n!$, and therefore
+\[
+\P(\mathcal B)\ge(1-o(1))\,n!\Bigl(\frac{u}{2\epsilon}\Bigr)^{2n}
+\int_{\{\dk(x,D^c)\ge d_*\}}\P\bigl(\mathcal C(x),\mathcal T(x)\bigr)\,d\nu(x).
+\]
+
+\emph{The bound at one point.} The conditions $\mathcal T(x)$ fail with probability at most $\exp(-cu^{10})$. The
+last condition of $\mathcal C(x)$ fails together with $h\ge u-\sqrt u$ and $\mathcal T(x)$ with probability
+$o(\epsilon^{2n}P_0)$: here $h_D=h+O(u^{-20})$, the matrix $M_D-h_D\Sigma'_D$ with
+$\Sigma'_D=\E[M_Dh_D]/\Var h_D$ is independent of $h_D$, and $\norm{\Sigma'_D-\Sigma_x}\le u^{-40}$, so that the
+probability is at most $\exp\bigl(-(u-2\sqrt u)^2(1+o(1/u))/(2\sigma^2)-cu^{9/5}\bigr)$. Next let $\mathcal E$ be
+the event
+\[
+h\in\Bigl[u+2u^{-5/4}-(1-2Cu^{-1/10})\frac{Z(b)}{u+1},\;u+1\Bigr],\qquad Z(b)\le u^{1/20},\qquad
+\abs\beta\le\epsilon(1-u^{-1/5}).
+\]
+It implies the corresponding conditions in $\mathcal C(x)$. In the model the condition on $\beta$ has probability
+$(1-o(1))\,2^{n(n+1)}\epsilon^{2n}/n!$, and
+$\P_\circ(h\text{ in the interval}\mid b)\ge(1-o(1))P_0e^{(1-o(1))Z(b)/\sigma^2}-o(P_0)$. By \cref{eq:kappa} and
+\cref{lem:data},
+\[
+\P(\mathcal E)\ge(1-o(1))\,2^{n(n+1)}\epsilon^{2n}\kappa_nP_0/n!.
+\]
+Finally consider the part of $\mathcal E$ with $\norm{b_1}^2>u^{1/10}$. Write $b=h\mathsf q+b'$ and
+$b_1=h\mathsf q_1+b_1'$ as above. On $\mathcal E$ one has $h\le u+1$ and $Z(b)\le u^{1/20}$, hence
+$Z(b)\le Z(b')+o(1)$ and $h\ge u-Z(b)/(u+1)$, and $\norm{b_1'}\ge u^{1/20}/2$ when $\norm{b_1}^2>u^{1/10}$. As in
+case (ii) above,
+\[
+\P\bigl(\mathcal E,\ \norm{b_1}^2>u^{1/10}\bigr)\le
+CP_0\,\E\Bigl[e^{(1+o(1))Z(b')/\sigma^2}\,;\,\norm{b_1'}\ge u^{1/20}/2\Bigr]\le CP_0\,e^{-cu^{1/10}},
+\]
+which is $o(\epsilon^{2n}P_0)$. Hence
+$\P(\mathcal C(x),\mathcal T(x))\ge(1-o(1))\,2^{n(n+1)}\epsilon^{2n}\kappa_nP_0/n!$, and the claim follows.
+\end{proof}
+
+\section{Proof of the theorems on the largest eigenvalue}\label{sec:proofs}
+
+\begin{proof}[Proof of \cref{thm:gumbel,thm:density}]
+\phantomsection\label{n:at-sec-proofs}Let $c_1\sqrt{\log K}\le u\le c_2\sqrt{\log K}$. Choose $x_j\in D_j$, let $g_j=g(x_j)$, and for $A\subset\Omega_j$
+write $M^{g_k}_A=g_jM_A+\Delta_A$. Since $g$ is H\"older continuous and $\Omega_j$ has diameter
+$k^{-1/2}(\log k)^{O(1)}$, the noise density of $\Delta_A$ is $o(1/\log k)$. So by (G1) there are $r_k=o(1/u)$ with
+$\P(\norm{\Delta_A}>r_k)=o(K^{-2})$, for $A=D_j$ and $A=\Omega_j$. Also
+$p_n(u/g(x))=(1+o(1))\,p_n(u/g_j)$ on $\Omega_j$, and $\nu(\Omega_j)=(1+o(1))\nu(D_j)$.
+
+\emph{Lower bound for the distribution function.} Let $u'=u-C(\log K)^{-3}$. By \cref{lem:localisation},
+\[
+\P\bigl(\lmax(M^{g_k})\le u\bigr)\ge\P\bigl(\lmax(M^{g_k}_{\Omega_j})<u'\text{ for all }j\bigr)-o(1).
+\]
+The events on the right are decreasing in the noise, because $\proj{c_x}\ge0$. Averaging $W$ over a finite partition
+of $X$, applying the Harris inequality \cite{Harris} and refining the partition, we see that the probability of
+their intersection is at least the product of their probabilities. By \cref{prop:upper} each factor is at least
+$1-(1+o(1))\,p_n(u/g_j)\,\nu(\Omega_j)-o(K^{-2})$, and the subtracted terms tend to zero uniformly in $j$. Their
+sum is $(1+o(1))\Lambda_k(u)+o(1)$. Hence $\P(\lmax(M^{g_k})\le u)\ge e^{-\Lambda_k(u)}-o(1)$ when $\Lambda_k(u)$
+is bounded.
+
+\emph{Upper bound.} Let $\mathcal B_j$ be the event of \cref{prop:lower} for $D_j$ at the level
+$\tilde u_j=(u+r_k)/g_j$. These events are independent, so that
+\[
+\P(\text{no }\mathcal B_j)\le\prod_j\bigl(1-(1-o(1))\,p_n(u/g_j)\,\nu(D_j)\bigr)\le e^{-(1-o(1))\Lambda_k(u)} .
+\]
+On $\mathcal B_j$ with $\norm{\Delta_{D_j}}\le r_k$, taking for $v$ the eigenvector of $M_{D_j}$,
+\[
+\lmax(M^{g_k})\ge\ip v{M^{g_k}v}\ge u+g_j\tilde u_j^{-5/4}+\ip v{M^{g_k}_{D_j^c}v}.
+\]
+Given the noise in $D_j$, the last term is a centred Gaussian variable of variance $O(u^{-3})$, so that it is less
+than $-g_j\tilde u_j^{-5/4}$ with probability at most $\exp(-cu^{1/2})$. The sum over $j$ of
+$\P(\mathcal B_j)\exp(-cu^{1/2})$ is $o(1)$, since $\P(\mathcal B_j)\le(1+o(1))p_n(\tilde u_j)\nu(D_j)$ by
+\cref{prop:upper}. Hence $\P(\lmax(M^{g_k})<u)\le e^{-\Lambda_k(u)}+o(1)$ when $\Lambda_k(u)$ is bounded.
+
+The two bounds give \cref{thm:density} in the range where $\Lambda_k(u)$ is bounded, the limit being continuous in
+$u$. If $c_1$ is small then $\Lambda_k(c_1\sqrt{\log K})\to\infty$, and if $c_2$ is large then
+$\Lambda_k(c_2\sqrt{\log K})\to0$, so that monotonicity in $u$ gives the statement for all $u\ge u_0$.
+
+For \cref{thm:gumbel} take $g=1$. Then $\Lambda_k(u)=K\,p_n(u)$, and by \cref{eq:uK}
+\[
+a_n\,u_K(\tau)^2=\log K+\bigl(n-\tfrac12\bigr)\log\log K+\log\frac{\kappa_n}{2\sqrt\pi}+\tau+o(1).
+\]
+Inserting this in \cref{eq:pn} gives $K\,p_n(u_K(\tau))\to e^{-\tau}$. The case of $(2\pi/k)^{n/2}T_k(W)$ is
+included by \cref{eq:toeplitz}. The last statement of \cref{thm:gumbel} is clear.
+\end{proof}
+
+\section{The edge: one eigenvalue per cell}\label{sec:cells}
+
+We now turn to \cref{thm:edge,thm:edge-density,thm:eigenvector} and \cref{cor:edge}. The noise density is as in
+\cref{eq:gk}, $g^*=\max_Xg$, and $g_j$ is the value of $g$ at a point of the cell $D_j$. Throughout this section and
+the next one, $M=M^{g_k}$ and $M_A$ is now written $M^{g_k}_A$, while $M_A$ without superscript is the integral with
+density $1$. We consider levels $u$ with $c_1\sqrt{\log K}\le u\le c_2\sqrt{\log K}$ for which $\Lambda_k(u)$ stays
+bounded. For every fixed $A>0$ there are $r_k=o(1/u)$ such that
+\begin{equation}\label{eq:noise}
+\P\bigl(\norm{M^{g_k}_\Omega-g_jM_\Omega}>r_k\bigr)\le K^{-A}\qquad(\Omega=D_j\text{ or }\Omega_j),
+\end{equation}
+by (G1), since the noise density of the difference is $o(1/\log k)$. We fix $A>(g^*/\min g)^2+1$, so that
+$K^{-A}=o(P_0(u/g_j))$ on every cell. Moreover $P_0(u/g_j)\le Cu^{-2n}p_n(u/g_j)$, and
+$\sum_jp_n(u/g_j)\,\nu(D_j)=(1+o(1))\Lambda_k(u)$.
+
+\begin{lemma}\label{lem:one}
+With probability tending to one, no $j$ satisfies $\lambda_2(M^{g_k}_{\Omega_j})\ge u$. The same holds with $D_j$
+in place of $\Omega_j$.
+\end{lemma}
+
+\begin{proof}
+Take first $g_k=1$, a level $w$ and $\Omega=D_j$ or $\Omega_j$. If $\lambda_2(M_\Omega)\ge w$ then
+$\lmax(M_\Omega)\ge w$, so that either one of the events (E1)--(E5) of the proof of \cref{prop:upper} occurs at level
+$w$, or the event $\mathcal G$ occurs. On $\mathcal G$, \cref{eq:G} gives a point $x$ with
+$M_\Omega=h(x)\Gamma_x+M'$, where $\norm{M'}\le Cw^{9/10}$ and $h(x)\le\lmax(M_\Omega)<w+w^{1/5}$. The operator
+$\Gamma_x$ has the eigenvalue $1$ once and all its other eigenvalues are at most $\frac12$. By Weyl's inequality,
+$\lambda_2(M_\Omega)\le h(x)/2+Cw^{9/10}<w$, which is impossible. Hence
+$\P(\lambda_2(M_\Omega)\ge w)$ is at most the probability of (E1)--(E5), which is $o(P_0(w))$. In the general case
+one has $\lambda_2(M^{g_k}_\Omega)\le g_j\lambda_2(M_\Omega)+\norm{M^{g_k}_\Omega-g_jM_\Omega}$. Take
+$w=(u-r_k)/g_j$, so that $P_0(w)\le CP_0(u/g_j)$. The sum over the cells of $o(P_0(w))+K^{-A}$ tends to zero.
+\end{proof}
+
+So a cell does not carry two large eigenvalues. In the local model the second eigenvalue is close to half the
+first.
+
+\begin{lemma}\label{lem:interlacing}
+With probability tending to one, for all $r\le K$,
+\[
+\lambda_r(M)\le\max\Bigl(\lambda_r\Bigl(\bigoplus_jM^{g_k}_{\Omega_j}\Bigr),0\Bigr)+C(\log K)^{-3}.
+\]
+\end{lemma}
+
+\begin{proof}
+The operator $\mathsf E=I-\sum_jJ_j^2$ is non-negative by \cref{lem:localisation}. Define
+\[
+\mathsf V z=(J_1z,J_2z,\dots,\mathsf E^{1/2}z).
+\]
+Then $\mathsf V$ is an isometry. Let $N$ be the direct sum of the operators $M^{g_k}_{\Omega_j}$ and a zero block,
+so that $\sum_jJ_jM^{g_k}_{\Omega_j}J_j=\mathsf V^*N\mathsf V$. The Poincar\'e separation theorem
+\cite[\S4.3]{HornJohnson} gives $\lambda_r(\mathsf V^*N\mathsf V)\le\lambda_r(N)$.
+Now use the first bound in \cref{eq:ims} and Weyl's inequality.
+\end{proof}
+
+\phantomsection\label{n:counts}Let $\mathcal N(u)$ be the number of eigenvalues of $M$ that are at least $u$, and $\mathcal N^\Omega(u)$ the
+number of cells with $\lmax(M^{g_k}_{\Omega_j})\ge u$. \Cref{lem:one,lem:interlacing} give, with probability tending
+to one,
+\begin{equation}\label{eq:counts}
+\mathcal N(u)\le\mathcal N^\Omega\bigl(u-C(\log K)^{-3}\bigr).
+\end{equation}
+By \cref{prop:upper} and \cref{eq:noise},
+\begin{equation}\label{eq:mean}
+\E\,\mathcal N^\Omega(u')\le(1+o(1))\,\Lambda_k(u)+o(1)\qquad\text{if }u'=u+o(1/u).
+\end{equation}
+
+\section{The edge: eigenvalues and eigenvectors}\label{sec:edge-proofs}
+
+\phantomsection\label{n:modes}Fix a level $u_0$. For each $j$ let $\mathsf v_j$ be a unit top eigenvector of $M^{g_k}_{D_j}$, and put
+$\tilde\chi_j(x)=\min(1,\max(0,\dk(x,D_j^c)/\ell-1))$ and $\tilde J_j=T_k(\tilde\chi_j)$. Let $\mathcal E_j$ be the
+following event, which depends only on the noise in $D_j$. The largest eigenvalue $\lambda_j^D$ of $M^{g_k}_{D_j}$
+is simple and at least $u_0$. The function $F_{\mathsf v_j}$ has a unique maximum point $x_j$, and
+$\dk(x_j,D_j^c)\ge3\ell-1$. Finally
+\[
+\delta_j=\delta(\mathsf v_j)\le u_0^{-19/20},\qquad\norm{(1-\tilde J_j)\mathsf v_j}\le u_0^{-41/40}.
+\]
+The events $\mathcal E_j$ are independent. By \cref{prop:upper,eq:noise}, uniformly in $j$,
+\[
+\P(\mathcal E_j)\le(1+o(1))\,p_n(u_0/g_j)\,\nu(D_j),
+\]
+so that $\max_j\P(\mathcal E_j)\to0$.
+
+\subsection{The law of the distance to the coherent states}\label{sec:mark}
+
+\begin{lemma}\label{lem:mark}
+Let $u_0\le u\le u_0+1$ and let $O\subset[0,\infty)$ be open. Uniformly in $j$,
+\[
+\P\Bigl(\mathcal E_j,\ \lambda_j^D\ge u,\ \Bigl(\frac{u}{g_j}\Bigr)^{2}\delta_j^2\in O\Bigr)\ge
+(1-o(1))\,p_n(u/g_j)\,\nu(D_j)\,\P(\sigma^2Y\in O)-o\bigl(p_n(u/g_j)\,\nu(D_j)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:mark}Take first $g_k=1$ and write $D=D_j$. We repeat the proof of \cref{prop:lower} with two changes. The points $x$
+range over $\dk(x,D^c)\ge3\ell$ instead of $d_*$; this set has measure $(1-o(1))\nu(D)$. And we add to $\mathcal C(x)$
+the condition $\mathsf Y_D(x)\in O'$, where $O'$ is open with compact closure in $O$ and
+\[
+\mathsf Y_D(x)=\sum_{2\le\abs m\le D}\frac{\abs{b_m}^2}{(1-2^{-\abs m})^2}.
+\]
+Three things have to be checked.
+
+\emph{The conditions imply $\mathcal E_j$ and the value of $\delta_j$.} In the proof of \cref{prop:lower} we have
+$v=\alpha c_x+\sum_i\zeta_ie_{1i}+y$ with $\abs\zeta\le3u^{-3/2}$, $\norm y\le Cu^{-39/40}$ and
+$y=R(\alpha b_0+b_1\zeta)$, where $R=(\lambda-A)^{-1}$, $A=QM_DQ$, and $b_0,b_1$ are formed with $M_D$. Here
+$\lambda-h_D=O(u^{1/20}/u)$ by \cref{eq:I}, so that $\lambda-A=\lambda(1-Q\Gamma_xQ)+O(u^{9/10})$, and
+$1-Q\Gamma_xQ\ge\frac34$ on $\operatorname{ran}Q$. Hence
+$R=\lambda^{-1}(1-Q\Gamma_xQ)^{-1}+O(u^{-11/10})$. Since $\norm{b_0}\le Cu^{1/40}$, this gives
+\begin{equation}\label{eq:y}
+y=\frac\alpha\lambda\Bigl(\sum_{2\le\abs m\le D}\frac{b_me_m}{1-2^{-\abs m}}+b_\perp\Bigr)+O(u^{-43/40}).
+\end{equation}
+Let $x_*$ be the maximum point of $F_v$. By Step~4 of the proof of \cref{prop:upper},
+$\dk(x,x_*)\le Cu^{-3/2}$, and this point is unique, because $\nabla\log F_v=-2w+\mathsf r(w)$ with $\mathsf r$ of small
+Lipschitz constant near it and $F_v<\abs\alpha^2$ far from it. By \cref{eq:lipschitz},
+$\delta(v)=\norm{v-\ip{c_x}vc_x}+O(u^{-3/2})=\norm y+O(u^{-3/2})$. Now $\abs\alpha^2=1-O(u^{-19/10})$,
+$\lambda=u+O(\sqrt u)$ and $\mathsf Y_D(x)\le\frac43Z(b)\le Cu^{1/20}$. Therefore \cref{eq:y} gives, uniformly,
+\[
+u^2\delta(v)^2=\mathsf Y_D(x)+o(1).
+\]
+For the cut-off, $\norm{(1-\tilde J_j)s}\le\norm{(1-\tilde\chi_j)f_s}_{L^2(\nu)}$. For $s=c_x$ this is negligible by
+(K3), and each $e_m$ is within $Ck^{-1/5}$ of a section whose mass lies within $\dk=O(\log\log k)$ of $x$ (proof of
+\cref{lem:frame}). With the bounds on $\zeta$, $b_\perp$ and the error in \cref{eq:y} this gives
+$\norm{(1-\tilde J_j)v}\le Cu^{-43/40}$.
+
+\emph{The set of such $x$ is small.} As before,
+$\nu\{x:\mathcal C(x),\mathcal T(x)\}\le(1+o(1))(2\epsilon/u)^{2n}/n!$, and by what was just shown this set is empty
+unless $\mathcal E_j$ occurs with $\lambda_j^D\ge u$ and $u^2\delta_j^2\in O$.
+
+\emph{The bound at one point.} The added condition involves $b$ only. In the model, $b$ is independent of $h$ and
+$\beta$, and the computation in the proof of \cref{prop:lower} gives for the probability of the conditions the lower
+bound
+\[
+(1-o(1))\,\frac{2^{n(n+1)}\epsilon^{2n}}{n!}\,P_0\,
+\E_\circ\Bigl[e^{(1-o(1))Z(b)/\sigma^2};\,Z(b)\le u^{1/20},\,\mathsf Y_D\in O'\Bigr]-o(\epsilon^{2n}P_0).
+\]
+As $k\to\infty$ the degree $D$ tends to infinity. Let $Z$ and $Y'$ be the sums over all $\abs m\ge2$ in the
+definitions of $Z(b)$ and $\mathsf Y_D$. They converge almost surely, $O'$ is open, and Fatou's lemma shows that the
+lower limit of the expectation is at least $\E_\circ[e^{Z/\sigma^2};Y'\in O']=\kappa_n\tilde\P(Y'\in O')$, where
+$\tilde\P$ is the model law weighted by $e^{Z/\sigma^2}/\kappa_n$. Under $\tilde\P$ the $b_m$ are still independent
+circular Gaussian variables, now with
+\[
+\tilde\E\abs{b_m}^2=\frac{\sigma^22^{-d}}{1-2^{-d}/(1-2^{-d})}=\sigma^22^{-d}\,\frac{1-2^{-d}}{1-2^{1-d}},
+\qquad d=\abs m .
+\]
+Hence $\abs{b_m}^2/(1-2^{-d})^2$ is exponential with mean $\sigma^2\beta_d$, and there are $N_d$ indices of degree
+$d$. So $Y'$ has the law of $\sigma^2Y$. Finally let $O'$ increase to $O$. This proves the lemma for $g_k=1$.
+
+In the general case apply the result to $M_{D_j}$ at the level $(u+r_k)/g_j$; the conditions $\mathcal C(x)$ leave
+a margin of order $u^{-5/4}$. When $\norm{M^{g_k}_{D_j}-g_jM_{D_j}}\le r_k$, the largest eigenvalue of
+$M^{g_k}_{D_j}$ is at least $u$, and since $M_{D_j}$ has a spectral gap of order $u$ below its largest eigenvalue, the two
+top eigenvectors differ by $O(r_k/u)=o(u^{-2})$. This changes none of the statements above, $\delta$ being
+Lipschitz. The exceptional event is taken care of by \cref{eq:noise}.
+\end{proof}
+
+\subsection{Quasimodes}\label{sec:quasimodes}
+
+\begin{lemma}\label{lem:quasimodes}
+With probability tending to one, every $j$ for which $\mathcal E_j$ occurs has, with
+$\psi_j=\tilde J_j\mathsf v_j/\norm{\tilde J_j\mathsf v_j}$,
+\[
+\norm{(M-\lambda_j^D)\psi_j}\le C(\log K)^{-3/2},\qquad\norm{\psi_j-\mathsf v_j}\le3u_0^{-41/40},
+\]
+and $\abs{\ip{\psi_i}{\psi_j}}$ is smaller than every negative power of $K$ for $i\ne j$.
+\end{lemma}
+
+\begin{proof}
+Drop the index $j$ and write $M_D$ for $M^{g_k}_D$. Then
+\[
+M\tilde Jv=\tilde JM_Dv+[M_D,\tilde J]v+M^{g_k}_{D^c}\tilde Jv,
+\]
+and the first term is $\lambda^D\tilde Jv$. The commutator is $\int_D\mathsf X(y)\,\rho_k^{1/2}g_k\,W(dy)$ with
+$\mathsf X(y)=[\proj{c_y},\tilde J]$. With $\mathsf J_y=\tilde J-\tilde\chi(y)$,
+\[
+\mathsf X(y)z=c_y\,\ip{\mathsf J_yc_y}{z}-\mathsf J_yc_y\,\ip{c_y}z .
+\]
+Since $\tilde\chi$ is $1/\ell$-Lipschitz for $\dk$, one has
+$\norm{\mathsf J_yc_y}^2\le\int(\tilde\chi(x)-\tilde\chi(y))^2F_y(x)\,d\nu(x)\le C\ell^{-2}$. Next,
+$y\mapsto\ip{\mathsf J_yc_y}{z}=\ip{c_y}{\mathsf J_yz}$ is, up to a phase, the value at $y$ of the integral operator
+with kernel $\Pi(y,x)(\tilde\chi(x)-\tilde\chi(y))$ applied to $f_z$, whose norm is at most $C/\ell$ by the Schur
+test. Hence $\int\norm{\mathsf X(y)z}^2d\nu(y)\le C\ell^{-2}\norm z^2$, and (G1), applied to $i[M_D,\tilde J]$,
+shows that $\norm{[M_D,\tilde J]}\le C\sqrt{\log K}/\ell$ outside an event of probability $O(K^{-10})$. For the
+noise outside $D$, note that for $y\notin D$,
+\[
+\norm{\tilde Jc_y}^2\le\int\tilde\chi^2F_y\,d\nu\le\int_{\dk(x,y)\ge\ell}F_y\,d\nu(x)\le\exp(-c(\log K)^2),
+\]
+so that the Hilbert--Schmidt norm of $M^{g_k}_{D^c}\tilde J$ is negligible for all cells simultaneously. Since
+$\sqrt{\log K}/\ell=(\log K)^{-3/2}$ and $\norm{\tilde Jv}=1-o(1)$ on $\mathcal E$, the first bound follows. The
+second follows from the definition of $\mathcal E$. The supports of the $\tilde\chi_j$ are at distance at least
+$2\ell$ from each other, so (K3) gives the last statement.
+\end{proof}
+
+\subsection{The Poisson limit}\label{sec:assembly}
+
+It remains to assemble the contributions of the cells.
+
+\phantomsection\label{n:us}Pass to a subsequence with $\pi_k\to\pi$ weakly, and put
+$u(s)=u_k+sg^{*2}/(2a_nu_k)$. Three facts will be used.
+
+First, $\Lambda_k(u(s))\to e^{-s}$ locally uniformly in $s$, and $\pi_k(\{g<g^*-t\})\to0$ for every $t>0$. Indeed
+$\frac{d}{du}\log p_n(u/g)=-2a_nu/g^2+O(1/u)$, so that
+$p_n(u(s)/g)=(1+o(1))\,e^{-sg^{*2}/g^2}p_n(u_k/g)$ uniformly on $X$; and $p_n(u_k/g)$ is smaller by a power of $K$
+on $\{g<g^*-t\}$ than on $\{g>g^*-t/2\}$, a set of volume bounded below. In particular $\pi$ is carried by
+$\{g=g^*\}$. Second, uniformly in $j$,
+\[
+p_n(u(s)/g_j)\,\nu(D_j)=(1+o(1))\,e^{-sg^{*2}/g_j^2}\,\pi_k(D_j),
+\]
+because $g$ is H\"older continuous and the cells are small. Third, on $\mathcal E_j$ let
+$\mathsf m_j=(u_k/g^*)^2\delta_j^2$, the quantity which appears in \cref{thm:edge-density}.
+
+\begin{lemma}\label{lem:array}
+\phantomsection\label{n:in-array}Let $s$ stay in a compact set and let $\mathsf B\subset[0,\infty)$ be a Borel set with
+$\P(\sigma^2Y\in\partial\mathsf B)=0$. Then
+\[
+\P\bigl(\mathcal E_j,\ \lambda_j^D\ge u(s),\ \mathsf m_j\in\mathsf B\bigr)\le(1+o(1))\,p_n(u(s)/g_j)\,\nu(D_j)
+\]
+uniformly in $j$, and for cells with $g_j\ge g^*-t$ the left side equals
+$p_n(u(s)/g_j)\,\nu(D_j)\bigl(\P(\sigma^2Y\in\mathsf B)+o(1)+o_t(1)\bigr)$, where $o_t(1)\to0$ as $t\to0$.
+\end{lemma}
+
+\begin{proof}
+The upper bound is \cref{prop:upper}. For cells with $g_j\ge g^*-t$ the numbers $\mathsf m_j$ and
+$(u(s)/g_j)^2\delta_j^2$ differ by a factor $1+O(t)+o(1)$. So \cref{lem:mark}, applied to a slightly smaller open
+set, gives the lower bound for open $\mathsf B$. Applying it to the interior of the complement of a general
+$\mathsf B$ and subtracting from $\P(\mathcal E_j,\lambda_j^D\ge u(s))$, which is
+$(1+o(1))\,p_n(u(s)/g_j)\nu(D_j)$, gives the matching upper bound.
+\end{proof}
+
+\phantomsection\label{n:Xi}Fix $s_0$, take $u_0=u(s_0)$, and on $\mathcal E_j$ write $\lambda_j^D=u(s_j^D)$. Let $\Xi$ be the sum, over the
+$j$ for which $\mathcal E_j$ occurs, of the unit masses at $(s^D_j,x_j,\mathsf m_j)$, a point process on
+$(s_0,\infty]\times X\times[0,\infty)$.
+
+\begin{lemma}\label{lem:poisson}
+$\Xi$ converges in distribution to the Poisson process with intensity
+$\mu=e^{-s}ds\otimes\pi(dx)\otimes\mathrm{law}(\sigma^2Y)$.
+\end{lemma}
+
+\begin{proof}
+Let $s_0\le s_1<s_2$, let $U\subset X$ be open with $\pi(\partial U)=0$ and let $\mathsf B$ be as in
+\cref{lem:array}. Since $x_j\in D_j$, the sum over $j$ of
+$\P(\mathcal E_j,\ s_j^D\in[s_1,s_2),\ x_j\in U,\ \mathsf m_j\in\mathsf B)$ lies between the sums of the same
+probabilities without the condition on $x_j$ over the cells contained in $U$ and over the cells meeting $U$. The
+two families differ by cells close to $\partial U$, whose $\pi_k$-mass tends to zero. By \cref{lem:array} at $s_1$
+and $s_2$ and the first two facts above, both sums tend to
+$(e^{-s_1}-e^{-s_2})\,\pi(U)\,\P(\sigma^2Y\in\mathsf B)$. The expected number of points with $s\ge s_1$ is at most
+$(1+o(1))e^{-s_1}$, and the expected total number tends to $e^{-s_0}$. Hence the mean measures converge weakly to
+$\mu$. The events $\mathcal E_j$ are independent with $\max_j\P(\mathcal E_j)\to0$, so that for continuous $f\ge0$
+with compact support
+\[
+\E\,e^{-\Xi(f)}=\prod_j\Bigl(1-\E\bigl[1_{\mathcal E_j}\bigl(1-e^{-f(s^D_j,x_j,\mathsf m_j)}\bigr)\bigr]\Bigr)
+\to\exp\Bigl(-\int\bigl(1-e^{-f}\bigr)\,d\mu\Bigr).\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{n:ND}Let $\mathcal N^D(u)$ be the number of $j$ for which $\mathcal E_j$ occurs and $\lambda_j^D\ge u$.
+
+\begin{lemma}\label{lem:matching}
+For each fixed $s>s_0$, $\mathcal N(u(s))=\mathcal N^D(u(s))$ with probability tending to one.
+\end{lemma}
+
+\begin{proof}
+Write $u=u(s)$ and $N_0=\mathcal N^D(u+u^{-2})$, which is tight. If $N_0\le u^{1/2}$, the span of the $\psi_j$ with
+$\lambda_j^D\ge u+u^{-2}$ has dimension $N_0$, and for $z=\sum_jc_j\psi_j$, \cref{lem:quasimodes} and the near
+orthogonality give
+\[
+\ip z{Mz}\ge\bigl(\min_j\lambda_j^D-CN_0(\log K)^{-3/2}\bigr)\norm z^2\ge u\,\norm z^2 .
+\]
+By the min-max principle and \cref{eq:counts},
+\[
+\mathcal N^D(u+u^{-2})\le\mathcal N(u)\le\mathcal N^\Omega\bigl(u-C(\log K)^{-3}\bigr)
+\]
+with probability tending to one. The expectations of both ends tend to $e^{-s}$, the left one by \cref{lem:array}
+and the right one by \cref{eq:mean}. Since $\mathcal N^D$ is a sum of independent indicators, its second moment is
+bounded. So the expectation of the difference of the two ends, restricted to the event on which the inequalities
+hold, tends to zero, and therefore the two ends are equal with probability tending to one. The same comparison shows
+that $\mathcal N^D(u)=\mathcal N^D(u+u^{-2})$ with probability tending to one.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:edge,thm:edge-density}]
+Fix $T$, take $s_0<-T-1$ and put $u=u(-T)$. \phantomsection\label{n:setJ}Let $\mathsf J$ be the set of $j$ for which $\mathcal E_j$ occurs and
+$\lambda_j^D>u$. Outside an event whose probability is small uniformly in $k$ once a constant $C_1$ is chosen large,
+$\mathsf J$ has at most $C_1$ elements, $\mathsf m_j\le C_1$ for $j\in\mathsf J$, the numbers $\lambda_j^D$,
+$j\in\mathsf J$, differ from each other and from $u$ by at least $u^{-3/2}$ (the limit process of
+\cref{lem:poisson} has no multiple points and no fixed points), and $\mathcal N(u)$ is the number of elements of
+$\mathsf J$ (\cref{lem:matching}). On this event \cref{lem:quasimodes} gives, for each $j\in\mathsf J$, an
+eigenvalue of $M$ within $Cu^{-3}$ of $\lambda_j^D$. These eigenvalues are distinct and exceed $u$, so they are all
+the eigenvalues above $u$, they are simple, and in decreasing order $\lambda_r(M)=\lambda_{j_r}^D+O(u^{-3})$. All other
+eigenvalues are at distance at least $u^{-3/2}/2$ from $\lambda^D_{j}$, $j=j_r$. Expanding $\psi_j$ in eigenvectors
+$v_1,v_2,\dots$ of $M$ we get
+\[
+Cu^{-6}\ge\norm{(M-\lambda_j^D)\psi_j}^2\ge\tfrac14u^{-3}\bigl(1-\abs{\ip{v_r}{\psi_j}}^2\bigr),
+\]
+so that, for a suitable phase and with \cref{lem:quasimodes},
+\[
+\norm{v_r-e^{i\theta}\psi_j}\le Cu^{-3/2},\qquad\norm{v_r-e^{i\theta}\mathsf v_j}\le Cu^{-41/40}=o(1/u).
+\]
+Here $v_r$ denotes the $r$-th eigenvector of $M$ and $\mathsf v_j$ the top eigenvector of $M^{g_k}_{D_j}$. Since $\delta$ is
+Lipschitz and $u\,\delta(\mathsf v_j)$ is bounded on the event, $(u_k/g^*)^2\delta(v_r)^2=\mathsf m_j+o(1)$. The function
+$F_{v_r}$ has a unique maximum point $x(v_r)$, by the gradient argument of Step~4 of the proof of
+\cref{prop:upper}, and $\dk(x(v_r),x_j)=o(1)$. Finally $s_r=s^D_j+O(u^{-2})$. So the points
+$(s_r,x(v_r),(u_k/g^*)^2\delta(v_r)^2)$ with $s_r>-T$ are within $o(1)$ of the points of $\Xi$ with $s>-T$, and
+\cref{lem:poisson} gives \cref{thm:edge-density}. Only the convergence $\pi_k\to\pi$ along the subsequence was used.
+
+For \cref{thm:edge} take $g=1$, so that $\pi_k\to dV/\Vol(X)$. Since $K\,p_n(u_K(\tau))\to e^{-\tau}$, one has
+$u_K(\tau)=u(\tau+o(1))$, and the variables $\tau_j$ and $s_j$ have the same limits. Moreover
+$u_k^2=(1+o(1))(\log K)/a_n$, so that $(\log K)\,\delta^2=a_n\mathsf m\,(1+o(1))$, which tends to
+$a_n\sigma^2Y=Y/2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:eigenvector} and \cref{cor:edge}]
+In the limit process the highest point has a Gumbel position and an independent mark $(x,\mathsf m)$ with law
+$\pi\otimes\mathrm{law}(\sigma^2Y)$, and the probability that there is no point above $-T$ is $\exp(-e^{T})$, which
+is small for large $T$. With $\theta$ the phase of $\ip{c_x}v$ at $x=x(v)$ one has
+$\norm{v-e^{i\theta}c_x}^2=2\bigl(1-(1-\delta(v)^2)^{1/2}\bigr)=\delta(v)^2(1+O(\delta(v)^2))$. This proves
+\cref{thm:eigenvector}.
+
+(1) \phantomsection\label{n:arrivals}The numbers $e^{-\tau_j}$ converge to the successive arrival times $\gamma_1<\gamma_2<\cdots$ of a Poisson
+process of rate one. Hence $\tau_1-\tau_2\to\log(\gamma_2/\gamma_1)$, and $\gamma_1/\gamma_2$ is uniformly distributed on
+$(0,1)$. It remains to note that $\tau_1-\tau_2=2\sqrt{a_n\log K}\,(\lambda_1-\lambda_2)$.
+
+(2) The points $x_j$ of different cells are at distance at least $3\ell-1$ from the complements of their cells, and
+$\dk(x(v_r),x_j)=o(1)$. Hence two such points are at distance at least $\ell$.
+
+(3) Carry out the construction for $W$ and for $-W$ on the same cells. A cell for which
+$\lmax(M_{D_j})\ge u_0$ and $\lambda_{\min}(M_{D_j})\le-u_0$ lies in the event (E4) of the proof of
+\cref{prop:upper}, of probability $o(P_0)$, so that with probability tending to one there is no such cell. The two
+families of points therefore form one array of independent events with intensity the sum of the two, and
+\cref{lem:poisson} shows that the limit is a Poisson process on two copies of the space, so that the copies are
+independent. The argument with quasimodes applies to each sign. The last formula is the probability that neither
+process has a point above $\tau$.
+\end{proof}
+
+
+\section{Numerical illustration}\label{sec:numerics}
+
+\phantomsection\label{n:at-sec-numerics}On $\mathbb{CP}^1$, $\mathbb{CP}^2$ and $(\mathbb{CP}^1)^2$ with their homogeneous metrics the law of
+$\lmax(M)$, $g_k=1$, can be sampled exactly from the covariance of the matrix entries. \Cref{fig:numerics} shows the
+median of the samples minus the median $u_K(\tau_{1/2})$, $\tau_{1/2}=-\log\log2$, predicted by \cref{thm:gumbel}.
+For $K$ near $4000$ the number of samples is $548$ on $\mathbb{CP}^1$ and $77$ on $(\mathbb{CP}^1)^2$, and the
+standard error of the median is about $0.012$ and $0.019$ by the normal approximation (a bootstrap gives $0.030$ for the second); at the smaller sizes it is at most $0.009$. For
+comparison, on $\mathbb{CP}^1$ at $K=4096$ the difference is $0.002$, while replacing $\kappa_1$ by $\kappa_1/2$ or
+by $2\kappa_1$ in $u_K$ would give $0.122$ and $-0.118$. The convergence is visibly slower for $n=2$, and slower still on $(\mathbb{CP}^1)^3$, where $n=3$ and which the figures do not show: for $K$ from $64$ to $4096$ the median of the samples lies between $0.19$ and $0.06$ below $u_K(\tau_{1/2})$, with $175$ samples at $K=4096$. Since
+$\log\log K$ changes slowly over these sizes, the samples test the sum of the constant term and the term in
+$\log\log K$ rather than each of them.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.82\textwidth,height=6.2cm,xlabel={$K=\dim H_k$},
+  ylabel={median of samples minus $u_K(\tau_{1/2})$},log basis x=2,xmin=12,xmax=6000,ymin=-0.125,ymax=0.015,
+  ytick={-0.12,-0.10,-0.08,-0.06,-0.04,-0.02,0},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  legend pos=south east,legend cell align=left,grid=major]
+\addplot+[mark=*,solid,thick,blue!70!black,mark options={blue!70!black},error bars/.cd,y dir=both,y explicit] coordinates {(16,-0.0328)+-(0,0.0034)(32,-0.0311)+-(0,0.0029)(64,-0.0274)+-(0,0.0026)(128,-0.0192)+-(0,0.0024)(256,-0.0171)+-(0,0.0022)(512,-0.0138)+-(0,0.0028)(1024,-0.0155)+-(0,0.0035)(2048,-0.0108)+-(0,0.0067)(4096,0.0019)+-(0,0.0121)};
+\addlegendentry{$\mathbb{CP}^1$}
+\addplot+[mark=square*,solid,thick,red!70!black,mark options={red!70!black},error bars/.cd,y dir=both,y explicit] coordinates {(28,-0.1121)+-(0,0.0025)(45,-0.0807)+-(0,0.0006)(66,-0.0641)+-(0,0.0020)(120,-0.0460)+-(0,0.0007)(153,-0.0384)+-(0,0.0017)(325,-0.0298)+-(0,0.0023)(561,-0.0253)+-(0,0.0027)(1035,-0.0221)+-(0,0.0032)};
+\addlegendentry{$\mathbb{CP}^2$}
+\addplot+[mark=triangle*,solid,thick,green!45!black,mark options={green!45!black},error bars/.cd,y dir=both,y explicit] coordinates {(36,-0.0898)+-(0,0.0023)(100,-0.0525)+-(0,0.0018)(256,-0.0336)+-(0,0.0016)(576,-0.0253)+-(0,0.0023)(1024,-0.0267)+-(0,0.0031)(2025,-0.0144)+-(0,0.0082)(4096,-0.0034)+-(0,0.0192)};
+\addlegendentry{$(\mathbb{CP}^1)^2$}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Median of $\lmax(M)$ in samples minus the median $u_K(\tau_{1/2})$ predicted by \cref{thm:gumbel}, with
+one standard error, for $K$ between $16$ and $4096$. The differences shrink as $K$ grows and are smaller for $n=1$ than for $n=2$.}
+\label{fig:numerics}
+\end{figure}
+
+The same samples give the spread and the shape of the law. \Cref{fig:sd} compares the standard deviation with the one of the limit law, and \cref{fig:skew} shows the skewness.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.82\linewidth,height=5.6cm,legend cell align=left,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize},label style={font=\small},xlabel={$K$},ylabel={standard deviation of $\lmax(M)$},xmin=14,xmax=5000,log basis x=2]
+\addplot+[only marks,mark=*,blue!70!black,mark options={blue!70!black},error bars/.cd,y dir=both,y explicit] coordinates {(16,0.4131)+-(0,0.0029) (32,0.3570)+-(0,0.0025) (64,0.3179)+-(0,0.0022) (128,0.2924)+-(0,0.0020) (256,0.2696)+-(0,0.0019) (512,0.2539)+-(0,0.0023) (1024,0.2399)+-(0,0.0029) (2048,0.2250)+-(0,0.0056) (4096,0.2258)+-(0,0.0101)};\addlegendentry{$\mathbb{CP}^1$}
+\addplot+[only marks,mark=square*,red!70!black,mark options={red!70!black},error bars/.cd,y dir=both,y explicit] coordinates {(28,0.2924)+-(0,0.0021) (45,0.2604)+-(0,0.0005) (66,0.2389)+-(0,0.0017) (120,0.2097)+-(0,0.0006) (153,0.2015)+-(0,0.0014) (325,0.1805)+-(0,0.0019) (561,0.1660)+-(0,0.0023) (1035,0.1601)+-(0,0.0027)};\addlegendentry{$\mathbb{CP}^2$}
+\addplot+[only marks,mark=triangle*,green!45!black,mark options={green!45!black},error bars/.cd,y dir=both,y explicit] coordinates {(36,0.2736)+-(0,0.0019) (100,0.2177)+-(0,0.0015) (256,0.1846)+-(0,0.0013) (576,0.1654)+-(0,0.0019) (1024,0.1571)+-(0,0.0026) (2025,0.1475)+-(0,0.0069) (4096,0.1347)+-(0,0.0161)};\addlegendentry{$(\mathbb{CP}^1)^2$}
+\addplot[blue!70!black,thin,domain=16:4096,samples=100]{pi/sqrt(6)/(2*sqrt(1*ln(x)))};\addlegendentry{limit law, $n=1$}
+\addplot[black,thin,domain=16:4096,samples=100]{pi/sqrt(6)/(2*sqrt(2*ln(x)))};\addlegendentry{limit law, $n=2$}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Sample standard deviation of $\lmax(M)$ and the value $\pi/\bigl(2\sqrt{6a_n\log K}\bigr)$ read off from \cref{thm:gumbel}. The bars are approximate standard errors, $1.05$ times the standard deviation divided by the square root of the number of samples.}
+\label{fig:sd}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.82\linewidth,height=5.6cm,legend cell align=left,legend style={font=\footnotesize,draw=none},tick label style={font=\footnotesize},label style={font=\small},xlabel={$K$},ylabel={sample skewness},xmin=14,xmax=5000,ymin=0,ymax=1.3,log basis x=2,legend pos=south east]
+\addplot+[mark=*,blue!70!black,mark options={blue!70!black}] coordinates {(16,0.29) (32,0.41) (64,0.53) (128,0.62) (256,0.67) (512,0.73) (1024,0.80) (2048,0.67) (4096,1.03)};\addlegendentry{$\mathbb{CP}^1$}
+\addplot+[mark=square*,red!70!black,mark options={red!70!black}] coordinates {(28,0.29) (45,0.35) (66,0.42) (120,0.50) (153,0.54) (325,0.70) (561,0.71) (1035,0.79)};\addlegendentry{$\mathbb{CP}^2$}
+\addplot+[mark=triangle*,green!45!black,mark options={green!45!black}] coordinates {(36,0.32) (100,0.53) (256,0.60) (576,0.74) (1024,0.78) (2025,0.74) (4096,0.67)};\addlegendentry{$(\mathbb{CP}^1)^2$}
+\addplot[black,dashed,domain=16:4096]{1.1395};\addlegendentry{Gumbel law}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Sample skewness of $\lmax(M)$. The skewness of the Gumbel law is $1.1395\ldots$; at these sizes the samples are still well below it for most $K$, and the estimates at the largest $K$ rest on the fewest samples.}
+\label{fig:skew}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\phantomsection\label{n:at-sec-open}\textbf{1. Rate of convergence.} Is there an explicit rate in \cref{thm:gumbel}, and what is the first correction to
+$p_n(u)$ as $u\to\infty$? The proof controls the remainder $M'$ in \cref{eq:G} in operator norm only, by
+$Cu^{9/10}$, which gives relative errors of order $u^{-1/10}$. A correction of order $u^{-2}$ would require the next
+term in \cref{eq:idea} together with a bound of the same precision for the measure of the set of good points.
+
+\textbf{2. Below the edge.} For $0<c<a_n^{-1/2}$, is the number of eigenvalues of $M$ above $c\sqrt{\log K}$ equal
+to $K^{1-a_nc^2+o(1)}$ with high probability? And does the empirical spectral measure of $M$ converge to a
+deterministic limit $\mu_n$, with $\mu_1$ Wegner's law? The second and fourth moments of such a limit would be $1$
+and $2+2^{-n}$, so that $\mu_n$ is not the semicircle law. The present proof finds eigenvalues only near high peaks
+of $h$, because \cref{lem:one} uses that the expected number of eigenvalues above the level is bounded, and nothing is said
+about levels of order one.
+
+\textbf{3. Correlated noise.} Replace $W$ by a stationary Gaussian noise which is correlated on the scale of the
+coherent states, with covariance
+\[
+(k/2\pi)^n\,\mathsf r(\dk(x,y)).
+\]
+Which are the
+constants replacing $a_n$ and $\kappa_n$? The step which fails is \cref{lem:defect}. One would need to know that the
+variance
+\[
+\iint F_v(x)F_v(y)\,\mathsf r(\dk(x,y))\,d\nu(x)\,d\nu(y)
+\]
+is maximal only at coherent states, with a quantitative defect. For which functions $\mathsf r$ is this true?
+
+\textbf{4. Non-Gaussian noise.} Replace $W$ by a centred and normalised Poisson random measure with intensity
+$\lambda_k\,dV$. For which $\lambda_k$ does \cref{thm:gumbel} remain true? Moderate deviations suggest that the
+number $\lambda_k(2\pi/k)^n$ of points in a ball of radius $k^{-1/2}$ should be large compared with
+$(\log K)^3$. The proof stops at its use of Gaussian concentration, Gaussian regression and the Borell--TIS inequality. These are statements about Gaussian processes, and for a Poisson measure the analogous bounds carry further terms which depend on $\lambda_k$ and have to be controlled at the level $u$.
+
+\textbf{5. Large dimension.} For which sequences $n=n(k)\to\infty$, for instance for products of $n$ spheres, does
+\cref{thm:gumbel} remain true? Since $\log\kappa_n=2^n(1+o(1))$ and $a_n=2^{n-1}$, the term containing $\kappa_n$ in
+\cref{eq:uK} is comparable to the leading term when $2^n$ is of the order of $\log K$. All the constants in the
+Bergman kernel estimates of \cref{sec:bergman} depend on $n$, and the proof gives no uniformity.
+
+\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par\fussy
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+AI agents produced the mathematics and the text of this paper under the direction of the author, in the author's research system. Sessions of Claude Sonnet 5.6 (Anthropic), with a small part by Claude Opus 5.6, formulated the statements, wrote the proofs and the draft, checked the constants numerically, ran the samples of \cref{sec:numerics}, searched for earlier work and read the proofs critically. The first session divided the work among its helper agents as separate tasks: the draft, an extension of the theorem, a numerical check of the constants, a search for earlier work and two critical reads made without sight of the drafting. A second session then read the text through, and a third prepared the paper for release and drew the figures. The author directed the work. The author takes full responsibility for the mathematical claims, the citations and any remaining errors. The mathematics rests on the work of others: the inequality for coherent states is Lieb's \cite{Lieb}, with its later forms in \cite{Frank,FNT,NicolaTilli}, the asymptotics of the Bergman kernel used here go back to \cite{Zelditch,Catlin} and are taken in the forms of \cite{DLM,MaMarinescu}, and the matrix inequalities are those of \cite{Buchholz,Tropp}. New here is the description of the spectral edge in this model; the inequalities and kernel asymptotics it uses are those of the works cited.
+
+\section*{Code and data availability}
+\sloppy No step of the proofs relies on computer calculation. The code that draws the samples of \cref{sec:numerics} and computes the summaries shown in the figures, with the largest eigenvalue of every sample, is at \url{https://github.com/yspennstate/white-noise-quantization-spectral-edge}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
+\par\fussy
+
+\begin{thebibliography}{99}
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{AdlerTaylor} R. J. Adler and J. E. Taylor, \emph{Random fields and geometry}, Springer, New York, 2007.
+
+\bibitem{Affleck} I. Affleck, Density of states in a uniform magnetic field and a white noise potential,
+\emph{J. Phys. C} \textbf{17} (1984), 2323--2332.
+
+\bibitem{BCSvH} A. S. Bandeira, G. Cipolloni, D. Schr\"oder and R. van Handel, Matrix concentration inequalities and
+free probability II. Two-sided bounds and applications, \emph{Commun. Amer. Math. Soc.} \textbf{6} (2026), 896--946;
+arXiv:2406.11453.
+
+\bibitem{BBS} R. Berman, B. Berndtsson and J. Sj\"ostrand, A direct approach to Bergman kernel asymptotics for
+positive line bundles, \emph{Ark. Mat.} \textbf{46} (2008), 197--217; arXiv:math/0506367.
+
+\bibitem{BrezinGrossItzykson} E. Br\'ezin, D. J. Gross and C. Itzykson, Density of states in the presence of a strong
+magnetic field and random impurities, \emph{Nuclear Phys. B} \textbf{235} (1984), 24--44.
+
+\bibitem{Buchholz} A. Buchholz, Operator Khintchine inequality in non-commutative probability, \emph{Math. Ann.}
+\textbf{319} (2001), 1--16.
+
+\bibitem{Catlin} D. Catlin, The Bergman kernel and a theorem of Tian, in \emph{Analysis and geometry in several complex
+variables}, Birkh\"auser, Boston, 1999, pp.~1--23.
+
+\bibitem{CombesGerminetKlein} J.-M. Combes, F. Germinet and A. Klein, Poisson statistics for eigenvalues of continuum
+random Schr\"odinger operators, \emph{Anal. PDE} \textbf{3} (2010), 49--80; arXiv:0807.0455.
+
+\bibitem{DLM} X. Dai, K. Liu and X. Ma, On the asymptotic expansion of Bergman kernel, \emph{J. Differential Geom.}
+\textbf{72} (2006), 1--41; arXiv:math/0404494.
+
+\bibitem{DrewitzLiuMarinescu} A. Drewitz, B. Liu and G. Marinescu, Toeplitz operators and zeros of square-integrable
+random holomorphic sections, arXiv:2404.15983.
+
+\bibitem{DumazLabbe} L. Dumaz and C. Labb\'e, Localization of the continuous Anderson Hamiltonian in 1-d,
+\emph{Probab. Theory Related Fields} \textbf{176} (2020), 353--419; arXiv:1711.04700.
+
+\bibitem{FengZelditch} R. Feng and S. Zelditch, Median and mean of the supremum of $L^2$ normalized random holomorphic
+fields, \emph{J. Funct. Anal.} \textbf{266} (2014), 5085--5107; arXiv:1303.4096.
+
+\bibitem{Finski} S. Finski, On the metric structure of section ring, arXiv:2209.03853.
+
+\bibitem{Frank} R. L. Frank, Sharp inequalities for coherent states and their optimizers,
+\emph{Adv. Nonlinear Stud.} \textbf{23} (2023), 20220050; arXiv:2210.14798.
+
+\bibitem{FNT} R. L. Frank, F. Nicola and P. Tilli, The generalized Wehrl entropy bound in quantitative form,
+\emph{J. Eur. Math. Soc.} (2025), DOI 10.4171/JEMS/1674; arXiv:2307.14089.
+
+\bibitem{GarciaFerreroOrtega} M. \'A. Garc\'ia-Ferrero and J. Ortega-Cerd\`a, Stability of the concentration
+inequality on polynomials, \emph{Comm. Math. Phys.} \textbf{406} (2025), article 112; arXiv:2408.07424.
+
+\bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process,
+\emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+
+\bibitem{Hormander} L. H\"ormander, $L^2$ estimates and existence theorems for the $\bar\partial$ operator,
+\emph{Acta Math.} \textbf{113} (1965), 89--152.
+
+\bibitem{HornJohnson} R. A. Horn and C. R. Johnson, \emph{Matrix analysis}, 2nd ed., Cambridge University Press,
+Cambridge, 2013.
+
+\bibitem{Hsu} Y.-S. Hsu, Landau Hamiltonian with Gaussian white noise potential and the asymptotics of the bottom of
+its spectrum, arXiv:2511.22162.
+
+\bibitem{HsuLabbe} Y.-S. Hsu and C. Labb\'e, Asymptotic of the smallest eigenvalues of the continuous Anderson
+Hamiltonian in $d\le3$, \emph{Stoch. Partial Differ. Equ. Anal. Comput.} \textbf{11} (2023), 1089--1122;
+arXiv:2108.12230.
+
+\bibitem{HupferLeschkeWarzel} T. Hupfer, H. Leschke and S. Warzel, Upper bounds on the density of states of single
+Landau levels broadened by Gaussian random potentials, \emph{J. Math. Phys.} \textbf{42} (2001), 5626--5641;
+arXiv:math-ph/0011010.
+
+\bibitem{KleinPerez} A. Klein and J. F. Perez, On the density of states for random potentials in the presence of a
+uniform magnetic field, \emph{Nuclear Phys. B} \textbf{251} (1985), 199--211.
+
+\bibitem{KurikiTakemuraTaylor} S. Kuriki, A. Takemura and J. E. Taylor, The volume-of-tube method for Gaussian random
+fields with inhomogeneous variance, arXiv:2108.02118.
+
+\bibitem{Lieb} E. H. Lieb, Proof of an entropy conjecture of Wehrl, \emph{Comm. Math. Phys.} \textbf{62} (1978),
+35--41.
+
+\bibitem{MaMarinescu} X. Ma and G. Marinescu, Exponential estimate for the asymptotics of Bergman kernels,
+\emph{Math. Ann.} \textbf{362} (2015), 1327--1347; arXiv:1310.3776.
+
+\bibitem{NicolaRiccardiTilli} F. Nicola, F. Riccardi and P. Tilli, The Wehrl-type entropy conjecture for symmetric
+$SU(N)$ coherent states: cases of equality and stability, arXiv:2412.10940.
+
+\bibitem{NicolaTilli} F. Nicola and P. Tilli, The Faber--Krahn inequality for the short-time Fourier transform,
+\emph{Invent. Math.} \textbf{230} (2022), 1--30; arXiv:2106.03423.
+
+\bibitem{Oltman} I. Oltman, A probabilistic Weyl-law for perturbed Berezin--Toeplitz operators,
+\emph{J. Spectr. Theory} \textbf{13} (2023), 727--754; arXiv:2207.09599.
+
+\bibitem{SenVirag} A. Sen and B. Vir\'ag, The top eigenvalue of the random Toeplitz matrix and the sine kernel,
+\emph{Ann. Probab.} \textbf{41} (2013), 4050--4079; arXiv:1109.5494.
+
+\bibitem{Tropp} J. A. Tropp, User-friendly tail bounds for sums of random matrices, \emph{Found. Comput. Math.}
+\textbf{12} (2012), 389--434; arXiv:1004.4389.
+
+\bibitem{Wegner} F. Wegner, Exact density of states for lowest Landau level in white noise potential. Superfield
+representation for interacting systems, \emph{Z. Phys. B} \textbf{51} (1983), 279--285.
+
+\bibitem{Zelditch} S. Zelditch, Szeg\H o kernels and a theorem of Tian, \emph{Int. Math. Res. Not.} \textbf{1998},
+317--331.
+
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+The third column gives the section, the fourth the place where the symbol is introduced, with its page. Symbols which
+carry different meanings in different places have one line for each meaning.
+
+\newcommand{\notgroup}[1]{\midrule\multicolumn{4}{@{}l}{\emph{#1}}\\*[2pt]}
+
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\endhead
+\bottomrule
+\endlastfoot
+\notgroup{Conventions}
+$\log$ & natural logarithm & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$\mathrm{Gamma}(N,1)$, $\mathrm{law}(\,)$ & Gamma law of shape $N$; law of a random variable & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[n:gammalaw]{page~\pageref*{n:gammalaw}}\\
+$\mathcal O(1)$, $\mathbb{CP}^1$, $\C^n$, $\N^n$ & hyperplane bundle, projective line, complex space, multi-indices & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[n:std]{page~\pageref*{n:std}}\\
+$I$, $i$ & identity operator on $H_k$; imaginary unit, also a running index & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:nu]{page~\pageref*{n:nu}}\\
+$\dist$, $\tr$, $\Hess$, $\Ree$ & distance, trace, Hessian and real part & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$O(\,)$, $o(\,)$, $\sim$ & as $k\to\infty$, or $u\to\infty$, uniformly in the point & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$C$, $c$ & positive constants, which may change from line to line & \hyperref[sec:bergman]{Section~\ref*{sec:bergman}} & \hyperref[n:at-sec-bergman]{page~\pageref*{n:at-sec-bergman}}\\
+$\N$ & the integers $0,1,2,\dots$ & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[n:degree]{page~\pageref*{n:degree}}\\
+$\ip{s}{t}$ & inner product, linear in $t$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$\proj{c}$ & the operator sending $z$ to $c\,\ip cz$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[eq:coherent]{page~\pageref*{eq:coherent}}\\
+$\norm{\,\cdot\,}$ & norm of a vector, or operator norm & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$\P$, $\E$, $\Var$ & probability, expectation, variance for the noise & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:noise]{page~\pageref*{n:noise}}\\
+$(\,\cdot\,)^+$ & positive part & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[lem:localisation]{page~\pageref*{lem:localisation}}\\
+
+\notgroup{Manifold, sections and noise}
+$X$, $n$ & compact complex manifold and its complex dimension & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$L$, $h_L$ & holomorphic Hermitian line bundle of positive curvature & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$\omega$, $dV$, $\Vol$ & K\"ahler form, volume form $\omega^n/n!$, volume & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:setting]{page~\pageref*{n:setting}}\\
+$k$, $H_k$, $K$ & power of $L$, space of holomorphic sections of $L^k$, its dimension & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[eq:dimension]{page~\pageref*{eq:dimension}}\\
+$\Pi_k$, $\rho_k$ & Bergman kernel and its value on the diagonal & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:kernel]{page~\pageref*{n:kernel}}\\
+$c_x$ & coherent state at $x$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[eq:coherent]{page~\pageref*{eq:coherent}}\\
+$d\nu$ & the measure $\rho_k\,dV$, of total mass $K$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:nu]{page~\pageref*{n:nu}}\\
+$f_v$, $F_v$, $F_x$ & $\ip{c_x}{v}$, its squared modulus, and $F_{c_x}$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[eq:husimi]{page~\pageref*{eq:husimi}}\\
+$W$ & real white noise on $(X,dV)$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:noise]{page~\pageref*{n:noise}}\\
+$g_k$ & noise density, equal to $1$ unless another choice is stated & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[n:noise]{page~\pageref*{n:noise}}\\
+$M$, $M^{g_k}$, $M_A$, $M^{g_k}_A$, $M_D$ & the random operator, and its restriction to the noise in a set $A$ or $D$ & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[eq:defM]{page~\pageref*{eq:defM}}\\
+$T_k(f)$, $T_k(W)$ & Toeplitz operator with symbol $f$, or with white noise symbol & \hyperref[sec:setting]{Section~\ref*{sec:setting}} & \hyperref[eq:toeplitz]{page~\pageref*{eq:toeplitz}}\\
+
+\notgroup{Statements of the results}
+$a_n$, $\sigma^2$ & $2^{n-1}$ and $2^{-n}$ & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[eq:constants]{page~\pageref*{eq:constants}}\\
+$N_d$, $\kappa_n$ & number of monomials of degree $d$, and the limit constant & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[eq:constants]{page~\pageref*{eq:constants}}\\
+$p_n(u)$ & asymptotic intensity of eigenvalues above $u$ & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[eq:pn]{page~\pageref*{eq:pn}}\\
+$\tau$, $u_K(\tau)$ & Gumbel variable and the corresponding level & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[eq:uK]{page~\pageref*{eq:uK}}\\
+$\lambda_{\max}$, $\lambda_{\min}$ & largest and smallest eigenvalue & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[n:in-gumbel]{page~\pageref*{n:in-gumbel}}\\
+$\mathsf G_K$ & variable converging to a Gumbel law in the example & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[n:in-gumbel]{page~\pageref*{n:in-gumbel}}\\
+$g$ & limit of the noise densities & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[eq:gk]{page~\pageref*{eq:gk}}\\
+$\Lambda_k(u)$, $u_0$ & integrated intensity, and a fixed lower level & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[eq:Lambda]{page~\pageref*{eq:Lambda}}\\
+$g^*$, $p$, $Q_p$ & maximum of $g$, a maximum point, minus its relative Hessian & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[rem:maximum]{page~\pageref*{rem:maximum}}\\
+$h(x)$ & Berezin symbol $\ip{c_x}{Mc_x}$ & \hyperref[sec:main-gumbel]{Section~\ref*{sec:main-gumbel}} & \hyperref[rem:heuristic]{page~\pageref*{rem:heuristic}}\\
+$d_k(x,y)$, $\dist_\omega$ & scaled distance $\sqrt{k/2}\,\dist_\omega$, and the distance of $\omega$ & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[eq:dk]{page~\pageref*{eq:dk}}\\
+$\delta(v)$ & distance from $v$ to the lines of coherent states & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[eq:delta]{page~\pageref*{eq:delta}}\\
+$x(v)$ & the unique maximum point of $F_v$ & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[eq:delta]{page~\pageref*{eq:delta}}\\
+$G_d$, $G_2$, $\beta_d$, $Y$ & Gamma variables, weights, and the limit of the rescaled distance & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[eq:Y]{page~\pageref*{eq:Y}}\\
+$\lambda_r$, $v_r$ & the $r$-th largest eigenvalue of $M$ and a unit eigenvector & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[n:eig]{page~\pageref*{n:eig}}\\
+$\tau_j$, $x_j$, $T$ & rescaled eigenvalue, point $x(v_j)$, cut-off level & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[thm:edge]{page~\pageref*{thm:edge}}\\
+$\delta_{(\cdot)}$ & unit point mass & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[thm:edge]{page~\pageref*{thm:edge}}\\
+$u_k$, $s_j$ & level with $\Lambda_k=1$ and rescaled eigenvalue & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[thm:edge-density]{page~\pageref*{thm:edge-density}}\\
+$\pi_k$, $\pi$ & probability measure of the location and a limit of it & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[thm:edge-density]{page~\pageref*{thm:edge-density}}\\
+$X_k$, $\theta$ & concentration point and phase of the top eigenvector & \hyperref[sec:main-edge]{Section~\ref*{sec:main-edge}} & \hyperref[thm:eigenvector]{page~\pageref*{thm:eigenvector}}\\
+$\operatorname{erfi}$ & imaginary error function & \hyperref[sec:known]{Section~\ref*{sec:known}} & \hyperref[n:at-sec-known]{page~\pageref*{n:at-sec-known}}\\
+$b_m$, $Z$ & components $\ip{e_m}{Mc_x}$ and the second order shift, in outline & \hyperref[sec:idea]{Section~\ref*{sec:idea}} & \hyperref[eq:idea]{page~\pageref*{eq:idea}}\\
+
+\notgroup{Local structure}
+$z$, $w$, $w(y)$, $\phi$, $e$ & coordinates at $x$, rescaled coordinates, potential and frame of $L$ & \hyperref[sec:coordinates]{Section~\ref*{sec:coordinates}} & \hyperref[n:coords]{page~\pageref*{n:coords}}\\
+$dA$ & Lebesgue measure on $\C^n$ & \hyperref[sec:coordinates]{Section~\ref*{sec:coordinates}} & \hyperref[n:coords]{page~\pageref*{n:coords}}\\
+$P(w,w')$ & Bargmann projection kernel; also written $P$ for the projector & \hyperref[sec:coordinates]{Section~\ref*{sec:coordinates}} & \hyperref[eq:P]{page~\pageref*{eq:P}}\\
+$\hat s$, $\Phi$ & local representative of $s$ and $k\phi+\log\rho_k$ & \hyperref[sec:coordinates]{Section~\ref*{sec:coordinates}} & \hyperref[eq:Phi]{page~\pageref*{eq:Phi}}\\
+$\psi$, $b_j$, $N$, $\delta_0$ & phase, coefficients, order and range of the kernel expansion & \hyperref[sec:coordinates]{Section~\ref*{sec:coordinates}} & \hyperref[lem:kernel]{page~\pageref*{lem:kernel}}\\
+$R$ & range $(\log k)^2$ of the scaled distance & \hyperref[sec:coordinates]{Section~\ref*{sec:coordinates}} & \hyperref[lem:consequences]{page~\pageref*{lem:consequences}}\\
+$\mathsf R$, $B_k$ & restriction to the diagonal, and $2^{-n}(k/2\pi)^n$ & \hyperref[sec:products]{Section~\ref*{sec:products}} & \hyperref[n:in-products]{page~\pageref*{n:in-products}}\\
+$c_x^{(2k)}$, $c_x^2$ & coherent state of $H_{2k}$; square of the coherent state of $H_k$ & \hyperref[sec:products]{Section~\ref*{sec:products}} & \hyperref[lem:pseudo]{page~\pageref*{lem:pseudo}}\\
+$D$, $\abs m$ & cut-off degree $\lceil(\log\log k)^2\rceil$, degree of $m$ & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[n:degree]{page~\pageref*{n:degree}}\\
+$\mathsf d_i$, $e_{1i}$, $e_{11}$ & derivative states at $x$ and their orthonormalisation & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[n:derivative]{page~\pageref*{n:derivative}}\\
+$\Sigma_x$ & the Toeplitz operator $2^nT_k(F_x)$ & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[eq:Sigma]{page~\pageref*{eq:Sigma}}\\
+$e_m$, $\Gamma_x$, $\eta_k$ & local frame, model operator, error bound & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[n:in-frame]{page~\pageref*{n:in-frame}}\\
+$\zeta_m$, $\vartheta$, $B$, $U$ & Bargmann monomials, cut-off, ball $\{\abs w<3R\}$, embedding & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[n:zeta]{page~\pageref*{n:zeta}}\\
+$\mathsf E_B$, $e'_m$, $G$ & kernel error, projected monomials, $e^{-\abs w^2}$ & \hyperref[sec:frame]{Section~\ref*{sec:frame}} & \hyperref[n:zeta]{page~\pageref*{n:zeta}}\\
+
+\notgroup{Lieb's inequality with a defect (symbols of this section)}
+$E_n(c)$ & the truncated exponential series $\sum_{j\le n}c^j/j!$ & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[n:in-bargmann]{page~\pageref*{n:in-bargmann}}\\
+$\xi$, $F$, $T$, $c$ & entire function, $\abs\xi^2e^{-\abs w^2}$, its maximum, and $T\,E_n(c)=1$ & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[n:in-bargmann]{page~\pageref*{n:in-bargmann}}\\
+$m(t)$, $\mu(t)$, $b$ & volume of $\{F>t\}$, the same over $\pi^n$, comparison level & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[n:in-bargmann]{page~\pageref*{n:in-bargmann}}\\
+$A$, $B$, $\alpha$, $r$ & $\alpha f_{c_x}$, $f_r$, where $s=\alpha c_x+r$ & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[lem:defect]{page~\pageref*{lem:defect}}\\
+$\delta$, $\delta_1$, $\delta_2$, $\tau$ & $1/25$, two gap constants, a small parameter & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[lem:defect]{page~\pageref*{lem:defect}}\\
+$l_0$, $R_0$, $\chi_0$, $\chi_y$, $V_q$ & cut-off length, radius, cut-offs and their integrals & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[lem:defect]{page~\pageref*{lem:defect}}\\
+$\chi$, $q$, $\gamma$ & $\chi_y$, correction solving $\bar\partial q=\xi\bar\partial\chi$, and $\chi\xi-q$ & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[lem:defect]{page~\pageref*{lem:defect}}\\
+$m_0(y)$, $m_c(y)$ & local mass and mass in the collar & \hyperref[sec:defect]{Section~\ref*{sec:defect}} & \hyperref[lem:defect]{page~\pageref*{lem:defect}}\\
+
+\notgroup{Gaussian tools and localisation}
+$Z$, $Q(x)$, $v_Z$ & Gaussian series, its coefficients and variance parameter & \hyperref[sec:gauss]{Section~\ref*{sec:gauss}} & \hyperref[lem:gauss]{page~\pageref*{lem:gauss}}\\
+$D_j$, $\mathcal L$ & cells and their scaled diameter $(\log K)^3$ & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[n:cells]{page~\pageref*{n:cells}}\\
+$\ell$, $A^{+r}$, $\Omega_j$ & $(\log K)^2$, scaled neighbourhood, enlarged cell $D_j^{+2\ell}$ & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[n:cells]{page~\pageref*{n:cells}}\\
+$\mathsf f_j$, $\chi_j$, $J_j$ & cut-off, normalised cut-off and its Toeplitz operator & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[n:cells]{page~\pageref*{n:cells}}\\
+$\mathsf E$ & the defect $I-\sum_jJ_j^2$ of the cutoff operators & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[lem:localisation]{page~\pageref*{lem:localisation}}\\
+$\Pi(x,y)$, $\Delta(x,y)$ & $\ip{c_x}{c_y}$, and the variation of the cut-offs & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[lem:localisation]{page~\pageref*{lem:localisation}}\\
+$Q(x)$, $R_j$, $s$, $c$ & coefficients of the double commutator, $J_j-\chi_j(x)$, $\sum_jR_j^2c$, $c_x$ & \hyperref[sec:localisation]{Section~\ref*{sec:localisation}} & \hyperref[lem:localisation]{page~\pageref*{lem:localisation}}\\
+
+\notgroup{The local data}
+$h$, $\beta$, $b$, $b_\perp$ & components of $Mc_x$ in the local frame and orthogonal to it & \hyperref[sec:local]{Section~\ref*{sec:local}} & \hyperref[n:data]{page~\pageref*{n:data}}\\
+$\P_\circ$, $\E_\circ$ & probability and expectation in the Gaussian model & \hyperref[sec:local]{Section~\ref*{sec:local}} & \hyperref[n:data]{page~\pageref*{n:data}}\\
+$\mathcal A$ & a measurable set of data & \hyperref[sec:local]{Section~\ref*{sec:local}} & \hyperref[lem:data]{page~\pageref*{lem:data}}\\
+$\mathsf C_k$, $\mathsf C$, $\mathsf H$, $z$ & true and model covariance, their relative difference, normalised data & \hyperref[sec:local]{Section~\ref*{sec:local}} & \hyperref[lem:data]{page~\pageref*{lem:data}}\\
+$Z(b)$ & quadratic form of the second order shift, degrees $2$ to $D$ & \hyperref[sec:local]{Section~\ref*{sec:local}} & \hyperref[eq:Z]{page~\pageref*{eq:Z}}\\
+
+\notgroup{One cell, upper bound}
+$u$, $c_1$, $c_2$ & level of order $\sqrt{\log K}$ and the bounds for it & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:upper]{page~\pageref*{n:upper}}\\
+$P_0$, $\gamma$, $\epsilon$, $d_*$ & Gaussian tail factor, $u^{-2/5}$, $u^{-1/2}$, $10\sqrt{\log u}$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:upper]{page~\pageref*{n:upper}}\\
+$\Omega$, $\lambda$, $v$ & a cell or enlarged cell, its largest eigenvalue and eigenvector & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[prop:upper]{page~\pageref*{prop:upper}}\\
+$\theta(y)$, $\theta_x$, $E_0$ & mass of $F_y^2$ outside $\Omega$, $\theta(c_x)$, $\E\norm{M_\Omega}$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:events]{page~\pageref*{n:events}}\\
+$x_q$, $h_q$, $s_q^2$, $\Sigma'_q$, $C_0$ & net points, their symbol, its variance, regression operator, a constant & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:events]{page~\pageref*{n:events}}\\
+$\mathcal G$, $x_*$, $\alpha_*$, $y_*$ & good event, maximum point of $F_v$, decomposition of $v$ there & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:good]{page~\pageref*{n:good}}\\
+$h(x)$, $M'$ & $\ip{c_x}{M_\Omega c_x}$ and the remainder $M_\Omega-h(x)\Gamma_x$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:good]{page~\pageref*{n:good}}\\
+$Q$, $A$, $R$ & projector onto the complement of the states of degree at most one, $QM_\Omega Q$, resolvent $(\lambda-A)^{-1}$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:schur]{page~\pageref*{n:schur}}\\
+$b_0$, $b_1$, $\beta$, $t$, $S$ & blocks of $M_\Omega$ and the Schur data & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:schur]{page~\pageref*{n:schur}}\\
+$\alpha$, $\zeta$, $y$ & components of $v$ in degrees $0$, $1$ and the rest & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[eq:schur]{page~\pageref*{eq:schur}}\\
+$Z_0$ & the resolvent matrix element $\ip{b_0}{(1-Q\Gamma_xQ)^{-1}b_0}$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[eq:I]{page~\pageref*{eq:I}}\\
+$\mathsf V(x)$, $\mathsf r(w)$ & ratio $\zeta/\alpha$, and the error in $\nabla\log F_v$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:V]{page~\pageref*{n:V}}\\
+Deep, Layer, $\mathrm{Deep}$, $\mathrm{Layer}$ & points far from, and near, the boundary of $\Omega$; interior and boundary layer of the cell & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:deep]{page~\pageref*{n:deep}}\\
+(C1), (C2), (C1$'$) & the conditions on the data at a good point & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:deep]{page~\pageref*{n:deep}}\\
+$s$, $\mathsf q$, $\mathsf q_1$, $b'$, $b_1'$ & deficit of $h$, regression on $h$ and residuals & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:deep]{page~\pageref*{n:deep}}\\
+$s_x^2$, $b^\circ$, $Z^\circ$, $\tau_\circ$ & variance of $h$ near the boundary, residual, its form, $u^{-1/16}$ & \hyperref[sec:upper]{Section~\ref*{sec:upper}} & \hyperref[n:deep]{page~\pageref*{n:deep}}\\
+
+\notgroup{One cell, lower bound, and the largest eigenvalue}
+$\mathcal B_j$, $\mathcal B$ & event of a large localised eigenvalue in $D_j$ & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[prop:lower]{page~\pageref*{prop:lower}}\\
+$h_D$, $Z_D$, $\Sigma'_D$ & symbol and quadratic form for the cell, regression operator & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[n:lower]{page~\pageref*{n:lower}}\\
+$\mathcal C(x)$, $\mathcal T(x)$, $\mathcal E$ & conditions at a point and the event which implies them & \hyperref[sec:lower]{Section~\ref*{sec:lower}} & \hyperref[n:lower]{page~\pageref*{n:lower}}\\
+$g_j$, $x_j$ & value of $g$ at a point $x_j$ of $D_j$ & \hyperref[sec:proofs]{Section~\ref*{sec:proofs}} & \hyperref[n:at-sec-proofs]{page~\pageref*{n:at-sec-proofs}}\\
+$\Delta_A$, $r_k$, $u'$, $\tilde u_j$ & error of constant density, its bound, shifted level, cell level & \hyperref[sec:proofs]{Section~\ref*{sec:proofs}} & \hyperref[n:at-sec-proofs]{page~\pageref*{n:at-sec-proofs}}\\
+
+\notgroup{The edge}
+$\mathcal N(u)$, $\mathcal N^\Omega(u)$ & numbers of eigenvalues, and of cells with an eigenvalue, above $u$ & \hyperref[sec:cells]{Section~\ref*{sec:cells}} & \hyperref[n:counts]{page~\pageref*{n:counts}}\\
+$\mathsf V$, $N$ & isometry and direct sum in the interlacing argument & \hyperref[sec:cells]{Section~\ref*{sec:cells}} & \hyperref[lem:interlacing]{page~\pageref*{lem:interlacing}}\\
+$\mathsf v_j$, $\tilde\chi_j$, $\tilde J_j$ & top eigenvector of $M^{g_k}_{D_j}$, inner cut-off and its operator & \hyperref[sec:edge-proofs]{Section~\ref*{sec:edge-proofs}} & \hyperref[n:modes]{page~\pageref*{n:modes}}\\
+$\mathcal E_j$, $\lambda_j^D$, $\delta_j$, $x_j$ & event, eigenvalue, distance and point attached to the cell & \hyperref[sec:edge-proofs]{Section~\ref*{sec:edge-proofs}} & \hyperref[n:modes]{page~\pageref*{n:modes}}\\
+$O$, $O'$, $\mathsf Y_D(x)$ & open sets of marks and the finite degree mark & \hyperref[sec:mark]{Section~\ref*{sec:mark}} & \hyperref[lem:mark]{page~\pageref*{lem:mark}}\\
+$Z$, $Y'$, $\tilde\P$, $\tilde\E$ & full series, and the model law weighted by $e^{Z/\sigma^2}/\kappa_n$ & \hyperref[sec:mark]{Section~\ref*{sec:mark}} & \hyperref[n:mark]{page~\pageref*{n:mark}}\\
+$\psi_j$ & quasimode of the cell $j$ & \hyperref[sec:quasimodes]{Section~\ref*{sec:quasimodes}} & \hyperref[lem:quasimodes]{page~\pageref*{lem:quasimodes}}\\
+$\mathsf X(y)$, $\mathsf J_y$ & coefficients of the commutator, $\tilde J-\tilde\chi(y)$ & \hyperref[sec:quasimodes]{Section~\ref*{sec:quasimodes}} & \hyperref[lem:quasimodes]{page~\pageref*{lem:quasimodes}}\\
+$u(s)$, $\mathsf m_j$, $t$, $o_t(1)$ & level $u_k+sg^{*2}/(2a_nu_k)$, rescaled mark, density margin and its error & \hyperref[sec:assembly]{Section~\ref*{sec:assembly}} & \hyperref[n:us]{page~\pageref*{n:us}}\\
+$\mathsf B$ & Borel set of marks & \hyperref[sec:assembly]{Section~\ref*{sec:assembly}} & \hyperref[n:in-array]{page~\pageref*{n:in-array}}\\
+$\Xi$, $s_j^D$, $s_0$, $\mu$ & point process of the cells, its levels, a lowest level, limit intensity & \hyperref[sec:assembly]{Section~\ref*{sec:assembly}} & \hyperref[n:Xi]{page~\pageref*{n:Xi}}\\
+$\mathcal N^D(u)$, $N_0$, $z$ & number of cells with $\mathcal E_j$ above $u$, a count, a combination of quasimodes & \hyperref[sec:assembly]{Section~\ref*{sec:assembly}} & \hyperref[n:ND]{page~\pageref*{n:ND}}\\
+$\mathsf J$, $C_1$, $j_r$ & set of relevant cells, a large constant, cell of rank $r$ & \hyperref[sec:assembly]{Section~\ref*{sec:assembly}} & \hyperref[n:setJ]{page~\pageref*{n:setJ}}\\
+$\gamma_1,\gamma_2,\dots$ & arrival times of a Poisson process of rate one & \hyperref[sec:assembly]{Section~\ref*{sec:assembly}} & \hyperref[n:arrivals]{page~\pageref*{n:arrivals}}\\
+
+\notgroup{Numerical illustration and open problems}
+$\mathbb{CP}^n$ & complex projective space & \hyperref[sec:numerics]{Section~\ref*{sec:numerics}} & \hyperref[n:at-sec-numerics]{page~\pageref*{n:at-sec-numerics}}\\
+$\tau_{1/2}$ & median $-\log\log2$ of the Gumbel law & \hyperref[sec:numerics]{Section~\ref*{sec:numerics}} & \hyperref[n:at-sec-numerics]{page~\pageref*{n:at-sec-numerics}}\\
+$c$, $\mu_n$ & fraction of the edge, conjectured limit spectral measure & \hyperref[sec:open]{Section~\ref*{sec:open}} & \hyperref[n:at-sec-open]{page~\pageref*{n:at-sec-open}}\\
+$\mathsf r$, $\lambda_k$ & correlation profile, Poisson intensity & \hyperref[sec:open]{Section~\ref*{sec:open}} & \hyperref[n:at-sec-open]{page~\pageref*{n:at-sec-open}}\\
+\end{longtable}
+
+\end{document}
